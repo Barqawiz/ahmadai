@@ -1,0 +1,16 @@
+{
+  "eyebrow": "Apple App Store & Web",
+  "title": "Kickwise.ai & 7 Published iOS Apps",
+  "subtitle": "Soccer AI predictor, NeatFlick offline cleaner, bilingual kids literacy, and indie games.",
+  "catalogLinkLabel": "All iOS Apps ↗",
+  "catalogLinkUrl": "https://apps.apple.com/us/developer/ahmad-albarqawi/id1500625654",
+  "apps": [
+    { "name": "Kickwise: Soccer AI", "icon": "./assets/apps/kickwise.jpg", "url": "https://kickwise.ai/" },
+    { "name": "NeatFlick: Offline Cleaner", "icon": "./assets/apps/neatflick.jpg", "url": "https://apps.apple.com/us/app/neatflick-cleaner-for-iphone/id6839969560" },
+    { "name": "Phonics House: Learn to Read", "icon": "./assets/apps/phonics-house.jpg", "url": "https://apps.apple.com/us/app/phonics-house-learn-to-read/id6837366294" },
+    { "name": "بيت الحروف: تعليم الأطفال", "lang": "ar", "icon": "./assets/apps/letter-house.jpg", "url": "https://apps.apple.com/us/app/%D8%A8%D9%8A%D8%AA-%D8%A7%D9%84%D8%AD%D8%B1%D9%88%D9%81-%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84/id6835077472" },
+    { "name": "Nana House: Cozy Home Story", "icon": "./assets/apps/nana-house.jpg", "url": "https://apps.apple.com/us/app/nana-house-cozy-home-story/id6794617569" },
+    { "name": "Comet: Dog Run Platformer", "icon": "./assets/apps/comet.jpg", "url": "https://apps.apple.com/us/app/comet-dog-run-platformer/id6805965904" },
+    { "name": "Slice Reactor: Space Reflex", "icon": "./assets/apps/slice-reactor.jpg", "url": "https://apps.apple.com/us/app/slice-reactor-space-reflex/id6782610372" }
+  ]
+}

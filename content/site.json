@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "name": "Ahmad Albarqawi",
+    "pageTitle": "Ahmad Albarqawi · Make Your App AI-First for ChatGPT & Claude | MCP Consultant & UIUC M.C.S.",
+    "description": "Make your app AI-first for ChatGPT & Claude. Contact Ahmad Albarqawi (Master of Data Science UIUC, CTO at MedWrite.ai, Creator of IntelliNode.ai) for MCP server & plugin consulting, IEEE AI research, and The AI Brief newsletter.",
+    "location": "Dublin, Ireland",
+    "email": "barqawicloud@gmail.com",
+    "footerTagline": "Open-Source Minimalist Portfolio Template · Powered by Markdown & JSON"
+  },
+  "telemetry": {
+    "npmPackage": "intellinode",
+    "npmTargetId": "npm-live"
+  },
+  "navigation": [
+    { "id": "ai-first", "label": "AI-First & MCP" },
+    { "id": "experience", "label": "Experience" },
+    { "id": "projects", "label": "Projects" },
+    { "id": "academic", "label": "Academic" },
+    { "id": "news", "label": "Press" },
+    { "id": "newsletter", "label": "Newsletter" }
+  ],
+  "quickLinks": [
+    { "label": "PyPI: intelli", "badge": "136.3K+", "url": "https://clickpy.clickhouse.com/dashboard/intelli" },
+    { "label": "npm: intellinode", "badge": "17.6K+", "badgeId": "npm-live", "url": "https://www.npmjs.com/package/intellinode" },
+    { "label": "GitHub", "badge": "850+ ★", "url": "https://github.com/Barqawiz" },
+    { "label": "Hugging Face", "url": "https://huggingface.co/barqawiz/trusty-gemma-4-e2b-home-assistant" },
+    { "label": "App Store", "badge": "7 Apps", "url": "https://apps.apple.com/us/developer/ahmad-albarqawi/id1500625654" },
+    { "label": "Scholar", "badge": "80 Cited", "url": "https://scholar.google.com/citations?user=cX-Tw1EAAAAJ&hl=en" },
+    { "label": "Medium & TDS", "url": "https://albarqawi.medium.com/" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/barqawi/" }
+  ],
+  "metrics": [
+    { "target": 60, "prefix": "-", "suffix": "%", "label": "Doctor note writing time at MedWrite.ai" },
+    { "target": 153, "prefix": "", "suffix": "K+", "label": "Open-source installs on PyPI & npm" },
+    { "target": 12, "prefix": "", "suffix": " Live", "label": "Hospital sites · €5M 5-yr signed LOI" }
+  ],
+  "sections": {
+    "advisory": {
+      "file": "./content/agent-advisory.md"
+    },
+    "experience": {
+      "title": "Experience",
+      "hint": "Click any role to expand details",
+      "files": [
+        "./content/experience/01-medwrite.md",
+        "./content/experience/02-vectra.md",
+        "./content/experience/03-novartis.md",
+        "./content/experience/04-skyscreen.md"
+      ]
+    },
+    "projects": {
+      "title": "Open Source & Products",
+      "hint": "SDKs · Hugging Face Models · iOS Apps",
+      "files": [
+        "./content/projects/01-intellinode.md",
+        "./content/projects/02-trusty-gemma.md",
+        "./content/projects/03-shakkala.md"
+      ],
+      "appsConfig": "./content/projects/apps.json"
+    },
+    "academic": {
+      "title": "Academic, IEEE & Talks",
+      "hint": "UIUC · IEEE CIBCB · PyData London · Pi School",
+      "files": [
+        "./content/academic/01-ieee-mas.md",
+        "./content/academic/02-talks-writing.md"
+      ],
+      "credentialFile": "./content/academic/degree-credential.md"
+    },
+    "news": {
+      "eyebrow": "Press & Media Coverage",
+      "title": "In the News",
+      "hint": "The Irish Times · Business Post · Wamda",
+      "files": [
+        "./content/news/01-irish-times.md",
+        "./content/news/02-business-post.md",
+        "./content/news/03-wamda.md"
+      ]
+    },
+    "newsletter": {
+      "file": "./content/newsletter.md"
+    }
+  }
+}

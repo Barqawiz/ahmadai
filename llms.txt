@@ -1,0 +1,19 @@
+# Ahmad Albarqawi · Master of Data Science (UIUC) · Applied AI Architect & Co-Founder
+
+> Dublin-based Applied AI Architect holding a Master of Data Science from the University of Illinois Urbana-Champaign (UIUC), Co-Founder & CTO at MedWrite.ai (live across 12 Irish hospital sites), creator of IntelliNode.ai (153K+ downloads across PyPI and npm), published IEEE researcher, and builder of official ChatGPT & Claude MCP plugins.
+
+## Advisory & Services: AI-First Websites, Agent Optimization & MCP Plugins
+- Helps companies transition from legacy Search Engine Optimization (SEO) to Agent Optimization (AEO/GEO) and Model Context Protocol (MCP) integration.
+- Designs structured `llms.txt`, entity schemas, and machine-readable architectures that guide how ChatGPT, Claude, Gemini, and Perplexity present and recommend a brand.
+- Builds and publishes official plugins and MCP servers to the OpenAI ChatGPT Store and Anthropic Claude Directory.
+- Contact: mailto:barqawicloud@gmail.com
+
+## Live Published Plugins & Open-Source Frameworks
+- [OpenAI ChatGPT Plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ad7e0f688688191bce1978920733289): Official published ChatGPT plugin/app.
+- [Anthropic Claude Directory Plugin](https://claude.ai/plugins/id/plugin_0181jZaHRs2mKW4Tt8SoCDCs?via=directory): Official verified plugin in Claude's directory.
+- [IntelliNode & Intelli](https://www.intellinode.ai/): Open-source multi-model AI agent, DAG, and MCP framework (136.3K+ PyPI installs, 17.6K+ npm installs).
+
+## Leadership & Research
+- [MedWrite.ai](https://medwrite.ai/): Co-Founder & CTO; ambient clinical AI cutting doctors' note-writing time by 60% across 12 hospital locations.
+- [IEEE CIBCB 2025 Paper](https://ieeexplore.ieee.org/document/11177136): Enhancing Clinical Decision-Making: Integrating Multi-Agent Systems with Ethical AI Governance.
+- [PyData London 2025 Talk](https://www.youtube.com/watch?v=iwP_exvTIco): Graph Theory for Multi-Agent Integration: Showcase Clinical Use Cases.
