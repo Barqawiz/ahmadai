@@ -30,7 +30,7 @@
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/barqawi/" }
   ],
   "metrics": [
-    { "target": 70, "prefix": "", "suffix": "%", "label": "Less doctor note writing time at MedWrite.ai" },
+    { "target": 80, "prefix": "", "suffix": "%", "label": "Less doctor note writing time at MedWrite.ai" },
     { "target": 153, "prefix": "", "suffix": "K+", "label": "Open-source installs on PyPI & npm" },
     { "target": 12, "prefix": "", "suffix": " Live", "label": "Hospital sites · €5M 5-yr signed LOI" }
   ],

@@ -14,6 +14,6 @@
 - [IntelliNode & Intelli](https://www.intellinode.ai/): Open-source multi-model AI agent, DAG, and MCP framework (136.3K+ PyPI installs, 20K+ npm installs).
 
 ## Leadership & Research
-- [MedWrite.ai](https://medwrite.ai/): Co-Founder & CTO; ambient clinical AI cutting doctors' note-writing time by 70% across 12 hospital locations.
+- [MedWrite.ai](https://medwrite.ai/): Co-Founder & CTO; ambient clinical AI cutting doctors' note-writing time by 80% across 12 hospital locations.
 - [IEEE CIBCB 2025 Paper](https://ieeexplore.ieee.org/document/11177136): Enhancing Clinical Decision-Making: Integrating Multi-Agent Systems with Ethical AI Governance.
 - [PyData London 2025 Talk](https://www.youtube.com/watch?v=iwP_exvTIco): Graph Theory for Multi-Agent Integration: Showcase Clinical Use Cases.
