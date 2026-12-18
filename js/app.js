@@ -6,10 +6,13 @@
 (function () {
   'use strict';
 
+  const CACHE_VER = '20261218f';
+
   /* ---------- 1. Resource Loader (HTTP fetch + file:// fallback) ---------- */
   async function loadText(path) {
     try {
-      const res = await fetch(path);
+      const sep = path.includes('?') ? '&' : '?';
+      const res = await fetch(`${path}${sep}v=${CACHE_VER}`);
       if (res.ok) return await res.text();
     } catch (_) {}
     if (window.__CONTENT_FALLBACK__ && window.__CONTENT_FALLBACK__[path]) {
@@ -146,7 +149,6 @@
 
         <div class="mcp-visual" aria-label="SEO to AI Agent MCP Architecture">
           <div class="mcp-origin">
-            <span class="seo-strike">OLD SEO</span>
             <strong>${meta.sourceNodeTitle || 'Your Site'}</strong>
             <code>${meta.sourceNodeSub || 'MCP + llms.txt'}</code>
           </div>
@@ -675,7 +677,7 @@
     // Quick Links
     document.getElementById('quick-links').innerHTML = (site.quickLinks || []).map((q, idx) => {
       const delay = (0.36 + idx * 0.04).toFixed(2);
-      const iconHtml = q.icon ? `<img class="chip-icon" src="${q.icon}" alt="" aria-hidden="true" />` : '';
+      const iconHtml = q.icon ? `<img class="chip-icon" width="15" height="15" src="${q.icon}?v=${CACHE_VER}" alt="" aria-hidden="true" />` : '';
       const codeHtml = q.badge
         ? ` <code${q.badgeId ? ` id="${q.badgeId}"` : ''}>${q.badge}</code>`
         : '';
@@ -769,8 +771,8 @@
           const d = await r.json();
           const sum = (d.downloads || []).reduce((a, x) => a + x.downloads, 0);
           const badgeEl = document.getElementById(site.telemetry.npmTargetId);
-          if (sum > 17000 && badgeEl) {
-            badgeEl.textContent = (sum / 1000).toFixed(1) + 'K+';
+          if (sum > 20500 && badgeEl) {
+            badgeEl.textContent = Math.floor(sum / 1000) + 'K+';
           }
         }
       } catch (_) {}
