@@ -1,5 +1,7 @@
 # AhmadAI · Minimalist Founder & AI Architect Portfolio Template
 
+![Portfolio Preview](./assets/social/portfolio-showcase.png)
+
 A lightweight, animated, **Markdown & JSON data-driven portfolio website** built for **Ahmad Albarqawi** and structured as a reusable open-source template for founders, researchers, and engineers.
 
 Designed for **GitHub Pages** with **zero Node.js build steps**: edit `.md` and `.json` files inside `content/`, drop media into `assets/`, and push directly to `main`.
@@ -48,7 +50,8 @@ ahmadai/
     ├── experience/                # Team & milestone photos
     ├── credentials/               # Degree video (.mp4) & poster frame (.jpg)
     ├── logos/                     # Vector (.svg) and retina (.png) publication mastheads
-    └── apps/                      # App icons & talk thumbnails
+    ├── apps/                      # App icons & talk thumbnails
+    └── social/                    # Open Graph share cards (1200x630, 1200x1200, 2x Retina) & showcase preview
 ```
 
 ---
@@ -105,7 +108,7 @@ python3 -m http.server 8000
 1. Push this repository to GitHub (`main` branch).
 2. In your GitHub repo, open **Settings -> Pages**.
 3. Under **Build and deployment**, select **Deploy from a branch**, choose **`main`** and **`/ (root)`**, and click **Save**.
-4. *(Optional Custom Domain)* Add a `CNAME` file containing your domain (for example, `ahmadai.com`) to the repository root.
+4. *(Optional Custom Domain)* Add a `CNAME` file containing your domain (for example, `ahmadai.com`) to the repository root, and update the `og:image` / `twitter:image` base URL in `index.html` to match your live domain.
 
 ---
 
