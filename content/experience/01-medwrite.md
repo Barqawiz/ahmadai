@@ -1,7 +1,7 @@
 ---
 company: MedWrite.ai
 role: Co-Founder & CTO · 2025 - Present
-summary: Ambient clinical AI live in Ireland's largest private hospitals, cutting writing time by 60%.
+summary: Ambient clinical AI live in Ireland's largest private hospitals, cutting writing time by 70%.
 badge: 12 Hospitals · €5M LOI
 open: true
 image: ./assets/experience/medwrite-founders.png
