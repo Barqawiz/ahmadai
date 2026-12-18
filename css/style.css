@@ -398,6 +398,26 @@ a {
   box-shadow: 0 6px 18px rgba(30, 67, 110, 0.08);
 }
 
+.q-chip img.chip-icon {
+  width: 15px;
+  height: 15px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.q-chip.q-chip-dark {
+  background: var(--ink);
+  color: #FFFFFF;
+  border-color: var(--ink);
+}
+
+.q-chip.q-chip-dark:hover {
+  background: #2C2A27;
+  border-color: #2C2A27;
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(24, 23, 21, 0.18);
+}
+
 .q-chip code {
   font-family: var(--mono);
   font-size: 11px;

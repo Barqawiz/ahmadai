@@ -675,10 +675,12 @@
     // Quick Links
     document.getElementById('quick-links').innerHTML = (site.quickLinks || []).map((q, idx) => {
       const delay = (0.36 + idx * 0.04).toFixed(2);
+      const iconHtml = q.icon ? `<img class="chip-icon" src="${q.icon}" alt="" aria-hidden="true" />` : '';
       const codeHtml = q.badge
         ? ` <code${q.badgeId ? ` id="${q.badgeId}"` : ''}>${q.badge}</code>`
         : '';
-      return `<a class="q-chip" style="animation-delay:${delay}s" href="${q.url}" target="_blank" rel="noopener">${q.label}${codeHtml}</a>`;
+      const cls = q.variant === 'dark' ? 'q-chip q-chip-dark' : 'q-chip';
+      return `<a class="${cls}" style="animation-delay:${delay}s" href="${q.url}" target="_blank" rel="noopener">${iconHtml}<span>${q.label}</span>${codeHtml}</a>`;
     }).join('');
 
     // KPI Metrics
