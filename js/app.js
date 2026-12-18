@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const CACHE_VER = '20261218m';
+  const CACHE_VER = '20261218n';
 
   /* ---------- 1. Resource Loader (HTTP fetch + file:// fallback) ---------- */
   async function loadText(path) {
@@ -542,12 +542,12 @@
     let mouse = { x: -999, y: -999 };
     let visible = true;
 
-    const nodes = Array.from({ length: 22 }, () => ({
+    const nodes = Array.from({ length: 32 }, () => ({
       x: Math.random(),
       y: Math.random(),
-      vx: (Math.random() - 0.5) * 0.00035,
-      vy: (Math.random() - 0.5) * 0.00035,
-      r: 1.6 + Math.random() * 1.4
+      vx: (Math.random() - 0.5) * 0.00032,
+      vy: (Math.random() - 0.5) * 0.00032,
+      r: 2.0 + Math.random() * 1.4
     }));
 
     function resize() {
@@ -591,10 +591,10 @@
             const qx = m.x * width;
             const qy = m.y * height;
             const d = Math.hypot(px - qx, py - qy);
-            if (d < 155) {
-              const alpha = (1 - d / 155) * 0.11;
+            if (d < 185) {
+              const alpha = (1 - d / 185) * 0.19;
               ctx.strokeStyle = `rgba(30, 67, 110, ${alpha.toFixed(3)})`;
-              ctx.lineWidth = 1;
+              ctx.lineWidth = 1.15;
               ctx.beginPath();
               ctx.moveTo(px, py);
               ctx.lineTo(qx, qy);
@@ -603,8 +603,8 @@
           }
 
           const md = Math.hypot(px - mouse.x, py - mouse.y);
-          if (md < 170) {
-            const mAlpha = (1 - md / 170) * 0.22;
+          if (md < 195) {
+            const mAlpha = (1 - md / 195) * 0.30;
             ctx.strokeStyle = `rgba(194, 65, 12, ${mAlpha.toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(px, py);
@@ -612,7 +612,7 @@
             ctx.stroke();
           }
 
-          ctx.fillStyle = 'rgba(30, 67, 110, 0.22)';
+          ctx.fillStyle = 'rgba(30, 67, 110, 0.36)';
           ctx.beginPath();
           ctx.arc(px, py, n.r, 0, Math.PI * 2);
           ctx.fill();
