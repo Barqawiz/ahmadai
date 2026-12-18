@@ -659,7 +659,11 @@
     renderKineticHeadline(document.getElementById('hero-headline'), heroDoc.meta.headline || '');
     const heroSub = document.getElementById('hero-sub');
     heroSub.style.animationDelay = '0.32s';
-    heroSub.innerHTML = formatInlineMarkdown(heroDoc.body);
+    // Screens under 800px show the shorter intro (shortIntro in hero.md) when there is one.
+    heroSub.innerHTML = heroDoc.meta.shortIntro
+      ? `<span class="hero-sub-full">${formatInlineMarkdown(heroDoc.body)}</span>` +
+        `<span class="hero-sub-short">${formatInlineMarkdown(heroDoc.meta.shortIntro)}</span>`
+      : formatInlineMarkdown(heroDoc.body);
 
     if (heroDoc.meta.photo) {
       const splitEl = document.getElementById('hero-split');

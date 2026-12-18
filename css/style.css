@@ -1687,3 +1687,17 @@ footer {
     text-align: center;
   }
 }
+
+/* Hero intro: the full text on wide screens, the shorter shortIntro from hero.md under 800px */
+.hero-sub-short {
+  display: none;
+}
+
+@media (max-width: 799px) {
+  .hero-sub-full {
+    display: none;
+  }
+  .hero-sub-short {
+    display: inline;
+  }
+}
