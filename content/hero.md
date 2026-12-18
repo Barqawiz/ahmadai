@@ -1,6 +1,6 @@
 ---
 eyebrow: Master of Data Science from UIUC · Applied AI Architect & Co-Founder
-headline: Shipping ==multi-agent AI== across hospitals, cybersecurity, and open source.
+headline: Shipping ==multi-agent AI== across enterprise, cybersecurity, and open source.
 photo: ./assets/profile/ahmad-ireland.jpg
 photoAlt: Ahmad Albarqawi outdoors in Ireland with his two kids
 photoCaption: Father of two · Loves nature and hiking Ireland's mountains.
