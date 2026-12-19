@@ -1879,6 +1879,19 @@ a {
   padding-bottom: 28px;
 }
 
+.footer-link {
+  color: #DDD8CE;
+  text-decoration: underline;
+  text-decoration-color: rgba(221, 216, 206, 0.42);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: #FFFFFF;
+  text-decoration-color: #FFFFFF;
+}
+
 .footer-wordmark-wrap {
   pointer-events: none;
   user-select: none;

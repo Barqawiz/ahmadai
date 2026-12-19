@@ -5,7 +5,9 @@
     "description": "Make your app AI-first for ChatGPT & Claude. Contact Ahmad Albarqawi (Master of Data Science UIUC, CTO at MedWrite.ai, Creator of IntelliNode.ai) for MCP server & plugin consulting, IEEE AI research, and The AI Brief newsletter.",
     "location": "Dublin, Ireland",
     "email": "iamspacecome@gmail.com",
-    "footerTagline": "Open-Source Minimalist Portfolio Template · Powered by Markdown & JSON"
+    "footerTagline": "Open-Source Minimalist Template · Powered by Markdown & JSON",
+    "footerTaglineLink": "Open-Source Minimalist Template",
+    "footerTaglineUrl": "https://github.com/Barqawiz/ahmadai"
   },
   "telemetry": {
     "npmPackage": "intellinode",

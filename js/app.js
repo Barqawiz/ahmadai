@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const CACHE_VER = '20261219n';
+  const CACHE_VER = '20261219p';
 
   // Shared controller hooks for Command-K and cross-component triggers
   const labController = {
@@ -1754,7 +1754,14 @@
 
     // Footer
     document.getElementById('footer-identity').textContent = `${site.meta.name} · ${site.meta.location} · ${site.meta.email}`;
-    document.getElementById('footer-tagline').textContent = site.meta.footerTagline || '';
+    const footerTagEl = document.getElementById('footer-tagline');
+    const footerTagline = site.meta.footerTagline || '';
+    if (site.meta.footerTaglineUrl && site.meta.footerTaglineLink && footerTagline.includes(site.meta.footerTaglineLink)) {
+      const safeLink = `<a class="footer-link" href="${site.meta.footerTaglineUrl}" target="_blank" rel="noopener">${site.meta.footerTaglineLink}</a>`;
+      footerTagEl.innerHTML = footerTagline.replace(site.meta.footerTaglineLink, safeLink);
+    } else {
+      footerTagEl.textContent = footerTagline;
+    }
 
     // Activate Interactive Controllers & Simulation Engine
     initSurfaceIrisToggle();
