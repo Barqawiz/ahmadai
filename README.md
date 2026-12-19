@@ -114,4 +114,4 @@ python3 -m http.server 8000
 
 ## License
 
-Released under the [MIT License](./LICENSE). If you fork this template for your own portfolio, replace the files inside `content/` and `assets/` with your own biography and media.
+Released under the [MIT License](./LICENSE). You are welcome to use and customize this theme under the license: replace the files inside `content/` and `assets/` with your own biography and media, and please leave a link back to the original GitHub repository: https://github.com/Barqawiz/ahmadai.
