@@ -2,6 +2,7 @@
   "eyebrow": "Apple App Store & Web",
   "title": "Kickwise.ai & 7 Published iOS Apps",
   "subtitle": "Soccer AI predictor, NeatFlick offline cleaner, bilingual kids literacy, and indie games.",
+  "catalogLinkIcon": "./assets/logos/apple-mark.svg",
   "catalogLinkLabel": "All iOS Apps ↗",
   "catalogLinkUrl": "https://apps.apple.com/us/developer/ahmad-albarqawi/id1500625654",
   "apps": [

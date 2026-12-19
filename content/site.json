@@ -24,7 +24,6 @@
     { "label": "intellinode", "icon": "./assets/logos/npm-mark.svg", "badge": "20K+", "badgeId": "npm-live", "url": "https://www.npmjs.com/package/intellinode" },
     { "label": "GitHub", "icon": "./assets/logos/github-mark.svg", "badge": "850+ ★", "url": "https://github.com/Barqawiz" },
     { "label": "Hugging Face", "url": "https://huggingface.co/barqawiz/trusty-gemma-4-e2b-home-assistant" },
-    { "label": "App Store", "icon": "./assets/logos/apple-mark.svg", "badge": "7 Apps", "url": "https://apps.apple.com/us/developer/ahmad-albarqawi/id1500625654" },
     { "label": "Scholar", "badge": "80 Cited", "url": "https://scholar.google.com/citations?user=cX-Tw1EAAAAJ&hl=en" },
     { "label": "Medium", "icon": "./assets/logos/medium-mark.svg", "variant": "dark", "url": "https://albarqawi.medium.com/" },
     { "label": "LinkedIn", "icon": "./assets/logos/linkedin-mark.svg", "url": "https://www.linkedin.com/in/barqawi/" }
