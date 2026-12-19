@@ -3,6 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GF21J8YLWZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    (function () {
+      var config = {};
+      var params = new URLSearchParams(window.location.search);
+      var ref = (params.get('ref') || '').trim().slice(0, 100);
+      if (ref) {
+        gtag('set', { ref: ref });
+        if (!params.get('utm_source')) {
+          params.set('utm_source', ref);
+          params.set('utm_medium', 'referral');
+          config.page_location = window.location.origin + window.location.pathname + '?' + params.toString() + window.location.hash;
+        }
+      }
+      gtag('config', 'G-GF21J8YLWZ', config);
+
+      function sectionOf(el) {
+        var s = el.closest('section[id], nav[id], header[id], footer[id]');
+        if (s) return s.id;
+        var area = el.closest('nav, header, footer, aside, dialog');
+        return area ? area.tagName.toLowerCase() : 'page';
+      }
+
+      document.addEventListener('click', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('a, button, [role="button"], summary, [data-track]') : null;
+        if (!el) return;
+        var href = el.getAttribute('href') || '';
+        var url = /^mailto:/i.test(href) ? 'mailto' : /^tel:/i.test(href) ? 'tel' : (href ? el.href : '');
+        var label = el.getAttribute('data-track') || el.getAttribute('aria-label') || el.textContent || el.getAttribute('title') || '';
+        gtag('event', 'ui_click', {
+          click_text: label.replace(/\s+/g, ' ').trim().slice(0, 100),
+          click_url: url.slice(0, 300),
+          click_section: sectionOf(el),
+          click_element: el.tagName.toLowerCase(),
+          click_id: el.id || ''
+        });
+      }, true);
+    })();
+  </script>
   <title>Ahmad Albarqawi · Make Your App AI-First for ChatGPT &amp; Claude | MCP Consultant &amp; UIUC M.C.S.</title>
   <meta name="description" content="Make your app AI-first for ChatGPT &amp; Claude. Contact Ahmad Albarqawi (Master of Data Science UIUC, CTO at MedWrite.ai, Creator of IntelliNode.ai) for MCP server &amp; plugin consulting, IEEE AI research, and The AI Brief newsletter." />
   <meta name="keywords" content="make your app AI-first, ChatGPT plugin consultant, Claude MCP plugin developer, Model Context Protocol consultant, MCP server development, Agent Optimization, AEO, GEO, llms.txt, AI architect consultation, Ahmad Albarqawi, IntelliNode, multi-agent AI research, AI newsletter" />
