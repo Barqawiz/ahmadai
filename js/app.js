@@ -6,7 +6,23 @@
 (function () {
   'use strict';
 
-  const CACHE_VER = '20261219p';
+  const CACHE_VER = '20261219r';
+  const STORAGE_SURFACE_KEY = 'ahmadai_surface';
+  const STORAGE_SIM_MODE_KEY = 'ahmadai_sim_mode';
+
+  function readPref(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function writePref(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch (_) {}
+  }
 
   // Shared controller hooks for Command-K and cross-component triggers
   const labController = {
@@ -478,11 +494,23 @@
     const btn = document.getElementById('btn-surface');
     if (!btn) return;
 
+    const savedSurface = readPref(STORAGE_SURFACE_KEY);
+    if (savedSurface === 'lab') {
+      document.documentElement.dataset.surface = 'lab';
+    } else if (savedSurface === 'paper') {
+      delete document.documentElement.dataset.surface;
+    }
+
     function performToggle(originEvent) {
       const isLab = document.documentElement.dataset.surface === 'lab';
       const apply = () => {
-        if (isLab) delete document.documentElement.dataset.surface;
-        else document.documentElement.dataset.surface = 'lab';
+        if (isLab) {
+          delete document.documentElement.dataset.surface;
+          writePref(STORAGE_SURFACE_KEY, 'paper');
+        } else {
+          document.documentElement.dataset.surface = 'lab';
+          writePref(STORAGE_SURFACE_KEY, 'lab');
+        }
       };
 
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -846,11 +874,29 @@
     const ctx = canvas.getContext('2d');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    const VALID_MODES = ['manifold', 'dag', 'ensemble'];
+    const savedMode = readPref(STORAGE_SIM_MODE_KEY);
+    const hasSavedMode = VALID_MODES.includes(savedMode);
+
     let width = 0;
     let height = 0;
     let visible = true;
-    let mode = 'manifold'; // Default: 01 Loss Manifold
-    let contourMix = 1.0;
+    let mode = hasSavedMode ? savedMode : 'manifold'; // Default: 01 Loss Manifold
+    let contourMix = mode === 'manifold' ? 1.0 : 0.35;
+
+    function syncSimUI(activeMode) {
+      simOpts.forEach(btn => {
+        const active = btn.dataset.mode === activeMode;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-checked', String(active));
+        if (active) {
+          if (activeCodeEl) activeCodeEl.textContent = btn.dataset.code || '01';
+          if (slipEl) slipEl.textContent = '· ' + (btn.dataset.label || '');
+        }
+      });
+    }
+
+    syncSimUI(mode);
 
     const mouse = { x: -999, y: -999, inside: false };
     const smoothMouse = { u: 0.72, v: 0.44, strength: 0 };
@@ -862,10 +908,10 @@
       triggerBtn.setAttribute('aria-expanded', 'false');
     }
 
-    // One-time gentle slip-out peek on initial load so visitors notice the scientific mode switcher once
+    // One-time gentle slip-out peek for first-time visitors (skip if they already chose a mode)
     let peekTimerA = null;
     let peekTimerB = null;
-    if (tunerEl && !reducedMotion) {
+    if (tunerEl && !reducedMotion && !hasSavedMode) {
       peekTimerA = setTimeout(() => {
         if (!tunerEl.classList.contains('open')) {
           tunerEl.classList.add('peeking');
@@ -978,8 +1024,9 @@
     }
 
     // 10 smooth, clearly visible signal packets
+    const initialEdges = mode === 'ensemble' ? ensEdges : dagEdges;
     const packets = Array.from({ length: 10 }, (_, i) => ({
-      edgeIdx: i % dagEdges.length,
+      edgeIdx: i % initialEdges.length,
       t: Math.random(),
       speed: 0.0040 + Math.random() * 0.0022,
       warm: i % 3 === 0
@@ -1158,17 +1205,10 @@
     }
 
     function setMode(nextMode) {
-      if (!['manifold', 'dag', 'ensemble'].includes(nextMode)) return;
+      if (!VALID_MODES.includes(nextMode)) return;
       mode = nextMode;
-      simOpts.forEach(btn => {
-        const active = btn.dataset.mode === nextMode;
-        btn.classList.toggle('active', active);
-        btn.setAttribute('aria-checked', String(active));
-        if (active) {
-          if (activeCodeEl) activeCodeEl.textContent = btn.dataset.code || '01';
-          if (slipEl) slipEl.textContent = '· ' + (btn.dataset.label || '');
-        }
-      });
+      writePref(STORAGE_SIM_MODE_KEY, nextMode);
+      syncSimUI(nextMode);
       // Collapse menu immediately after selection
       closeTuner();
 
@@ -1515,8 +1555,15 @@
     const input = document.getElementById('cmdk-input');
     const listEl = document.getElementById('cmdk-list');
     const openBtn = document.getElementById('btn-cmdk');
+    const footerTipBtn = document.getElementById('footer-cmdk-tip');
+    const footerKeyEl = document.getElementById('footer-cmdk-key');
     const closeBtn = document.getElementById('cmdk-close');
     if (!backdrop || !input || !listEl) return;
+
+    if (footerKeyEl) {
+      const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+      footerKeyEl.textContent = isMac ? '⌘K' : 'Ctrl K';
+    }
 
     let filtered = entries.slice();
     let selIdx = 0;
@@ -1567,6 +1614,7 @@
     }
 
     if (openBtn) openBtn.addEventListener('click', openPalette);
+    if (footerTipBtn) footerTipBtn.addEventListener('click', openPalette);
     if (closeBtn) closeBtn.addEventListener('click', closePalette);
     backdrop.addEventListener('click', e => {
       if (e.target === backdrop) closePalette();

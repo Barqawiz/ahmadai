@@ -205,7 +205,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/style.css?v=20261219q" />
+  <link rel="stylesheet" href="./css/style.css?v=20261219r" />
+  <script>
+    try {
+      if (localStorage.getItem('ahmadai_surface') === 'lab') {
+        document.documentElement.dataset.surface = 'lab';
+      }
+    } catch (_) {}
+  </script>
 </head>
 <body>
   <!-- Top Reading Progress Bar -->
@@ -339,7 +346,12 @@
 
   <footer class="arch-footer">
     <div class="container footer-row">
-      <span id="footer-identity"></span>
+      <div class="footer-left">
+        <span id="footer-identity"></span>
+        <button type="button" class="footer-cmdk-tip" id="footer-cmdk-tip" aria-label="Open quick jump palette">
+          <kbd id="footer-cmdk-key">⌘K</kbd><span>Quick jump</span>
+        </button>
+      </div>
       <span id="footer-tagline"></span>
     </div>
     <div class="footer-wordmark-wrap" aria-hidden="true">
@@ -473,7 +485,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- Optional offline/file:// bundle generated from ./content/ so local double-click works alongside GitHub Pages HTTP fetch -->
-  <script src="./js/content-fallback.js?v=20261219p"></script>
-  <script src="./js/app.js?v=20261219p"></script>
+  <script src="./js/content-fallback.js?v=20261219r"></script>
+  <script src="./js/app.js?v=20261219r"></script>
 </body>
 </html>

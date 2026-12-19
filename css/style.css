@@ -1874,9 +1874,56 @@ a {
 .footer-row {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 12px 20px;
   padding-bottom: 28px;
+}
+
+.footer-left {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.footer-cmdk-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px 3px 5px;
+  border-radius: 7px;
+  border: 1px solid #35322D;
+  background: #201F1C;
+  color: #C2BDB2;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.footer-cmdk-tip kbd {
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid #45423B;
+  background: #2A2824;
+  color: #F2EFE9;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.footer-cmdk-tip:hover {
+  border-color: #6B665D;
+  color: #FFFFFF;
+  background: #262420;
+}
+
+@media (max-width: 680px), (hover: none) {
+  .footer-cmdk-tip {
+    display: none;
+  }
 }
 
 .footer-link {
