@@ -12,14 +12,16 @@
     (function () {
       var config = {};
       var params = new URLSearchParams(window.location.search);
-      var ref = (params.get('ref') || '').trim().slice(0, 100);
-      if (ref) {
-        gtag('set', { ref: ref });
-        if (!params.get('utm_source')) {
-          params.set('utm_source', ref);
-          params.set('utm_medium', 'referral');
-          config.page_location = window.location.origin + window.location.pathname + '?' + params.toString() + window.location.hash;
-        }
+      var urlRef = (params.get('ref') || '').trim().slice(0, 100);
+      var ref = urlRef;
+      try {
+        if (urlRef) sessionStorage.setItem('ref', urlRef);
+        else ref = sessionStorage.getItem('ref') || '';
+      } catch (err) {}
+      if (ref) config.ref = ref;
+      if (urlRef && !params.get('utm_source')) {
+        config.campaign_source = urlRef;
+        config.campaign_medium = 'referral';
       }
       gtag('config', 'G-GF21J8YLWZ', config);
 
@@ -41,7 +43,8 @@
           click_url: url.slice(0, 300),
           click_section: sectionOf(el),
           click_element: el.tagName.toLowerCase(),
-          click_id: el.id || ''
+          click_id: el.id || '',
+          ref: ref || undefined
         });
       }, true);
     })();
