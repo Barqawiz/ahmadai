@@ -3,7 +3,7 @@ enabled: true
 eyebrow: From SEO to Agent Optimization
 title: Make your app ==AI-first== for ChatGPT & Claude.
 ctaLabel: Get Your Plugin Built →
-ctaUrl: mailto:barqawicloud@gmail.com?subject=AI-First%20Website%20%26%20ChatGPT%2FClaude%20Plugin%20Inquiry
+ctaUrl: mailto:iamspacecome@gmail.com?subject=AI-First%20Website%20%26%20ChatGPT%2FClaude%20Plugin%20Inquiry
 sourceNodeTitle: Your Brand
 sourceNodeSub: MCP · llms.txt
 plugins:

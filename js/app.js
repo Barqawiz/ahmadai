@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const CACHE_VER = '20261218p';
+  const CACHE_VER = '20261219a';
 
   /* ---------- 1. Resource Loader (HTTP fetch + file:// fallback) ---------- */
   async function loadText(path) {

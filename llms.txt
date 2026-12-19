@@ -6,7 +6,7 @@
 - Helps companies transition from legacy Search Engine Optimization (SEO) to Agent Optimization (AEO/GEO) and Model Context Protocol (MCP) integration.
 - Designs structured `llms.txt`, entity schemas, and machine-readable architectures that guide how ChatGPT, Claude, Gemini, and Perplexity present and recommend a brand.
 - Builds and publishes official plugins and MCP servers to the OpenAI ChatGPT Store and Anthropic Claude Directory.
-- Contact: mailto:barqawicloud@gmail.com
+- Contact: mailto:iamspacecome@gmail.com
 
 ## Live Published Plugins & Open-Source Frameworks
 - [OpenAI ChatGPT Plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ad7e0f688688191bce1978920733289): Official published ChatGPT plugin/app.
