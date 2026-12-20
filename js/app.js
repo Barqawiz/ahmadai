@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const CACHE_VER = '20261220b';
+  const CACHE_VER = '20261220d';
   const STORAGE_SURFACE_KEY = 'ahmadai_surface';
   const STORAGE_SIM_MODE_KEY = 'ahmadai_sim_mode';
 
@@ -906,7 +906,7 @@
           meta: '∇L(θ)',
           tag: '-∇L(θ)',
           descriptionHtml:
-            'Shows how a machine learning model learns during training. The nested rings work like elevation lines on a map: <strong>outer rings represent high error and the inner ring marks the minimum loss L(θ)</strong>. Moving dots step downhill into that lowest-error valley, and moving your mouse moves that target valley across the page.'
+            'Shows how a machine learning model learns during training. The nested rings work like elevation lines on a map: <strong>outer rings represent high error and the inner ring marks the minimum loss L(θ)</strong>. Moving dots step downhill into that lowest-error valley, and moving your pointer or finger moves that target valley across the page.'
         },
         dag: {
           code: '02',
@@ -934,7 +934,7 @@
         menuMeta: 'Guide →',
         kicker: 'Data Science & Multi-Agent Concepts',
         title: 'How the Hero Simulations Work',
-        repoLabel: 'Header animation module · github.com/Barqawiz/neural-canvas ↗',
+        repoLabel: 'github.com/Barqawiz/neural-canvas ↗',
         repoUrl: 'https://github.com/Barqawiz/neural-canvas'
       }
     });

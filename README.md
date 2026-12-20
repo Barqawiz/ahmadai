@@ -11,13 +11,9 @@ Designed for **GitHub Pages** with **zero Node.js build steps**: edit `.md` and 
 ## Key Features
 
 * **Pure Separation of Template & Data:** All bio copy, career roles, open-source projects, iOS apps, academic papers, credential videos, and press cards live in human-readable Markdown (`.md`) and JSON (`.json`) files inside `./content/`.
-* **Progressive Disclosure UX:** Keeps every card scannable with a 1-sentence summary by default while expanding smoothly on click (`grid-template-rows` spring accordions) to show full technical metrics, bullet points, and photography.
-* **60fps Purposeful Motion:**
-  * Subtle interactive multi-agent node graph `<canvas>` in the hero.
-  * Kinetic word-by-word headline entrance and cascading profile chips.
-  * Scroll-spy gliding pill indicator inside the sticky glass navbar + top scroll-progress ribbon.
-  * Intersection-triggered KPI counters, cascading card reveals, cursor-tracking radial spotlights, and macOS-style iOS app dock magnification.
-  * Full `prefers-reduced-motion` support and RTL proportional script shaping for Arabic titles/badges.
+* **Interactive Hero Simulations ([neural-canvas](https://github.com/Barqawiz/neural-canvas)):** Powered by the standalone open-source `neural-canvas` header module featuring three live AI and ML modes (`01` Loss Manifold, `02` Multi-Agent DAG, `03` 6-Agent Ring), a `Teach Me` visual guide, and automatic headline contrast protection.
+* **Progressive Disclosure UX:** Keeps every card scannable with a 1-sentence summary by default while expanding smoothly on click to show full metrics, bullet points, and photography.
+* **Clean Interactions & Themes:** Includes Warm Paper and Graphite Lab themes, animated metric counters, quick-jump search (`⌘K`), iOS app dock hover, RTL Arabic script support, and `prefers-reduced-motion` compliance.
 * **100% Static & GitHub Pages Native:** Includes `.nojekyll` and relative asset paths so it works out of the box at `https://<username>.github.io/<repo>/` or on a custom domain (`CNAME`).
 
 ---
@@ -26,32 +22,13 @@ Designed for **GitHub Pages** with **zero Node.js build steps**: edit `.md` and 
 
 ```text
 ahmadai/
-├── .nojekyll                      # Serves all static folders & Markdown directly on GitHub Pages
-├── llms.txt                       # Machine-readable agent discovery index (AI-first web standard)
-├── index.html                     # Semantic HTML shell (no hardcoded portfolio entries)
-├── css/
-│   └── style.css                  # Minimalist Founder theme, responsive grid & animations
-├── js/
-│   ├── app.js                     # Client-side Frontmatter/Markdown parser, renderer & motion engine
-│   └── content-fallback.js        # Optional snapshot so opening index.html via file:// also works
-├── scripts/
-│   └── sync-fallback.py           # Optional helper to refresh js/content-fallback.js for file:// preview
-├── content/                       # EDIT THIS FOLDER TO CUSTOMIZE YOUR PORTFOLIO
-│   ├── site.json                  # Name, email, nav, quick links, KPI counters & section file manifest
-│   ├── hero.md                    # Hero eyebrow, kinetic headline (==accent==), and short intro
-│   ├── agent-advisory.md          # AI-First, Agent Optimization (SEO -> AEO/MCP) & ChatGPT/Claude plugin cards
-│   ├── experience/                # 1 Markdown file per role (rendered as expandable accordions)
-│   ├── projects/                  # Open-source project Markdown cards + apps.json dock
-│   ├── academic/                  # Research/talk Markdown cards + degree-credential.md video card
-│   ├── news/                      # Press & media coverage Markdown cards with publication logos
-│   └── newsletter.md              # Optional Kit (ConvertKit) newsletter signup card & endpoint config
-└── assets/                        # ORGANIZED LOCAL MEDIA FOLDERS
-    ├── profile/                   # Personal portrait / outdoor photo
-    ├── experience/                # Team & milestone photos
-    ├── credentials/               # Degree video (.mp4) & poster frame (.jpg)
-    ├── logos/                     # Vector (.svg) and retina (.png) publication mastheads
-    ├── apps/                      # App icons & talk thumbnails
-    └── social/                    # Open Graph share cards (1200x630, 1200x1200, 2x Retina) & showcase preview
+├── index.html          # Main HTML shell
+├── llms.txt            # Machine-readable discovery index
+├── css/                # Theme variables, responsive layout, and animations
+├── js/                 # Content loader, UI interactions, and offline fallback
+├── content/            # site.json and Markdown (.md) portfolio entries
+├── assets/             # Profile, experience, app icons, logos, and social cards
+└── scripts/            # Optional helper to sync offline file:// preview
 ```
 
 ---

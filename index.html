@@ -205,7 +205,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/style.css?v=20261220b" />
+  <link rel="stylesheet" href="./css/style.css?v=20261220d" />
   <script>
     try {
       if (localStorage.getItem('ahmadai_surface') === 'lab') {
@@ -342,13 +342,13 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Published neural-canvas header module from npm via jsDelivr (+ local fallback for file:// preview) -->
+  <!-- Published neural-canvas header module (npm via jsDelivr, with GitHub CDN & local fallbacks) -->
   <script
-    src="https://cdn.jsdelivr.net/npm/neural-canvas@0.1.0/dist/neural-canvas.min.js"
-    onerror="var s=document.createElement('script');s.src='./js/vendor/neural-canvas.min.js';document.head.appendChild(s);"
+    src="https://cdn.jsdelivr.net/npm/neural-canvas@0.1.1/dist/neural-canvas.min.js"
+    onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/Barqawiz/neural-canvas@v0.1.1/dist/neural-canvas.min.js';s.onerror=function(){var l=document.createElement('script');l.src='./js/vendor/neural-canvas.min.js';document.head.appendChild(l);};document.head.appendChild(s);"
   ></script>
   <!-- Optional offline/file:// bundle generated from ./content/ so local double-click works alongside GitHub Pages HTTP fetch -->
-  <script src="./js/content-fallback.js?v=20261220b"></script>
-  <script src="./js/app.js?v=20261220b"></script>
+  <script src="./js/content-fallback.js?v=20261220d"></script>
+  <script src="./js/app.js?v=20261220d"></script>
 </body>
 </html>
