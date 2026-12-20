@@ -1890,34 +1890,42 @@ a {
 .footer-cmdk-tip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 9px 3px 5px;
-  border-radius: 7px;
-  border: 1px solid #35322D;
-  background: #201F1C;
-  color: #C2BDB2;
+  gap: 7px;
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  color: #A8A397;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 11.5px;
   line-height: 1.2;
   cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .footer-cmdk-tip kbd {
-  padding: 1px 5px;
-  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 7px;
+  border-radius: 5px;
   border: 1px solid #45423B;
-  background: #2A2824;
+  background: #24221F;
   color: #F2EFE9;
   font-family: inherit;
   font-size: 10.5px;
   font-weight: 500;
+  line-height: 1;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 
 .footer-cmdk-tip:hover {
-  border-color: #6B665D;
+  color: #F2EFE9;
+}
+
+.footer-cmdk-tip:hover kbd {
+  border-color: #6E685E;
+  background: #2D2A26;
   color: #FFFFFF;
-  background: #262420;
 }
 
 @media (max-width: 680px), (hover: none) {
