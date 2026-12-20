@@ -95,9 +95,9 @@ html[data-surface="lab"], html[data-theme="dark"], html.dark {
   display: inline-block; max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap;
   color: var(--mc-soft); transition: max-width 0.5s ease, opacity 0.32s ease;
 }
-.mc-tuner.peeking .mc-slip { max-width: 135px; opacity: 1; }
+.mc-tuner.peeking .mc-slip { max-width: 150px; opacity: 1; }
 @media (hover: hover) {
-  .mc-tuner:not(.open) .mc-trigger:hover .mc-slip { max-width: 135px; opacity: 1; }
+  .mc-tuner:not(.open) .mc-trigger:hover .mc-slip { max-width: 150px; opacity: 1; }
 }
 .mc-popover {
   position: absolute; top: calc(100% + 7px); right: 0; width: 224px; padding: 6px;
