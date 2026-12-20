@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const CACHE_VER = '20261220b';
+  const CACHE_VER = '20261220d';
   const STORAGE_SURFACE_KEY = 'ahmadai_surface';
   const STORAGE_SIM_MODE_KEY = 'ahmadai_sim_mode';
 
@@ -860,693 +860,89 @@
     }
   }
 
-  /* ---------- 8. Interactive 3-Mode Data Science & Multi-Agent Hero Simulation ---------- */
-  function initHeroDataScienceLab() {
+  /* ---------- 8. Hero Simulation (Powered by published neural-canvas npm module) ---------- */
+  function waitForNeuralCanvas(timeoutMs) {
+    if (window.NeuralCanvas && typeof window.NeuralCanvas.create === 'function') {
+      return Promise.resolve(window.NeuralCanvas);
+    }
+    return new Promise(resolve => {
+      const t0 = Date.now();
+      const timer = setInterval(() => {
+        if (window.NeuralCanvas && typeof window.NeuralCanvas.create === 'function') {
+          clearInterval(timer);
+          resolve(window.NeuralCanvas);
+        } else if (Date.now() - t0 >= timeoutMs) {
+          clearInterval(timer);
+          resolve(null);
+        }
+      }, 30);
+    });
+  }
+
+  async function initHeroDataScienceLab(simCfg) {
     const canvas = document.getElementById('hero-canvas');
     const hero = document.getElementById('hero-section');
-    const tunerEl = document.getElementById('sim-tuner');
-    const triggerBtn = document.getElementById('sim-trigger');
-    const activeCodeEl = document.getElementById('sim-active-code');
-    const slipEl = document.getElementById('sim-slip');
-    const simOpts = Array.from(document.querySelectorAll('.sim-opt'));
-    if (!canvas || !hero) return;
+    if (!canvas || !hero) return null;
 
-    const ctx = canvas.getContext('2d');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const nc = await waitForNeuralCanvas(3500);
+    if (!nc) return null;
 
-    const VALID_MODES = ['manifold', 'dag', 'ensemble'];
-    const savedMode = readPref(STORAGE_SIM_MODE_KEY);
-    const hasSavedMode = VALID_MODES.includes(savedMode);
-
-    let width = 0;
-    let height = 0;
-    let visible = true;
-    let mode = hasSavedMode ? savedMode : 'manifold'; // Default: 01 Loss Manifold
-    let contourMix = mode === 'manifold' ? 1.0 : 0.35;
-
-    function syncSimUI(activeMode) {
-      simOpts.forEach(btn => {
-        const active = btn.dataset.mode === activeMode;
-        btn.classList.toggle('active', active);
-        btn.setAttribute('aria-checked', String(active));
-        if (active) {
-          if (activeCodeEl) activeCodeEl.textContent = btn.dataset.code || '01';
-          if (slipEl) slipEl.textContent = '· ' + (btn.dataset.label || '');
+    const cfg = simCfg || {};
+    const instance = nc.create(canvas, {
+      container: hero,
+      settingsMount: '.hero-inner',
+      settingsClassName: 'sim-tuner',
+      mode: cfg.mode || 'manifold',
+      modes: cfg.modes || ['manifold', 'dag', 'ensemble'],
+      showSettings: cfg.showSettings !== false,
+      showHowTo: cfg.showHowTo !== false,
+      storageKey: STORAGE_SIM_MODE_KEY,
+      protectSelectors: ['#hero-headline', '#hero-sub'],
+      protectMaxWidthRatio: 0.58,
+      modeConfig: {
+        manifold: {
+          code: '01',
+          label: 'Loss Manifold',
+          meta: '∇L(θ)',
+          tag: '-∇L(θ)',
+          descriptionHtml:
+            'Shows how a machine learning model learns during training. The nested rings work like elevation lines on a map: <strong>outer rings represent high error and the inner ring marks the minimum loss L(θ)</strong>. Moving dots step downhill into that lowest-error valley, and moving your pointer or finger moves that target valley across the page.'
+        },
+        dag: {
+          code: '02',
+          label: 'Multi-Agent DAG',
+          meta: 'Graph',
+          tag: 'Graph',
+          descriptionHtml:
+            'Models a <strong>Directed Acyclic Graph (DAG)</strong> pipeline where tasks move forward in stages with zero infinite loops. Signals pass left-to-right from input and retrieval (RAG) to parallel specialist agents, evaluation guardrails, and final output.',
+          linkLabel: 'IntelliNode Flows ↗',
+          linkUrl: 'https://www.intellinode.ai/docs/python/flows/get-started'
+        },
+        ensemble: {
+          code: '03',
+          label: '6-Agent Ring',
+          meta: 'IEEE',
+          tag: 'IEEE',
+          descriptionHtml:
+            'Represents a collaborative <strong>6-agent consensus architecture</strong> from peer-reviewed clinical AI research. Six specialist agent clusters surround a central governance hub, cross-checking signals around the ring and reporting to the hub to verify predictions.',
+          linkLabel: 'IEEE CIBCB Paper ↗',
+          linkUrl: 'https://ieeexplore.ieee.org/document/11177136'
         }
-      });
-    }
-
-    syncSimUI(mode);
-
-    const mouse = { x: -999, y: -999, inside: false };
-    const smoothMouse = { u: 0.72, v: 0.44, strength: 0 };
-    const textBox = { x1: 40, y1: 40, x2: 680, y2: 380 };
-
-    function closeTuner() {
-      if (!tunerEl || !triggerBtn) return;
-      tunerEl.classList.remove('open');
-      triggerBtn.setAttribute('aria-expanded', 'false');
-    }
-
-    // One-time gentle slip-out peek for first-time visitors (skip if they already chose a mode)
-    let peekTimerA = null;
-    let peekTimerB = null;
-    if (tunerEl && !reducedMotion && !hasSavedMode) {
-      peekTimerA = setTimeout(() => {
-        if (!tunerEl.classList.contains('open')) {
-          tunerEl.classList.add('peeking');
-          peekTimerB = setTimeout(() => tunerEl.classList.remove('peeking'), 2800);
-        }
-      }, 950);
-    }
-
-    if (triggerBtn && tunerEl) {
-      triggerBtn.addEventListener('click', e => {
-        e.stopPropagation();
-        clearTimeout(peekTimerA);
-        clearTimeout(peekTimerB);
-        tunerEl.classList.remove('peeking');
-        const nextOpen = !tunerEl.classList.contains('open');
-        tunerEl.classList.toggle('open', nextOpen);
-        triggerBtn.setAttribute('aria-expanded', String(nextOpen));
-      });
-
-      document.addEventListener('click', e => {
-        if (tunerEl.classList.contains('open') && !tunerEl.contains(e.target)) {
-          closeTuner();
-        }
-      });
-
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && tunerEl.classList.contains('open')) {
-          closeTuner();
-        }
-      });
-    }
-
-    // 18 calm unified particles/agents shared across all 3 mathematical topologies
-    const STAGE_COUNTS = [3, 4, 5, 4, 2]; // sum = 18
-    const nodes = [];
-    let idxCounter = 0;
-
-    for (let s = 0; s < STAGE_COUNTS.length; s++) {
-      const count = STAGE_COUNTS[s];
-      for (let k = 0; k < count; k++) {
-        const dagX = 0.08 + (s / (STAGE_COUNTS.length - 1)) * 0.84 + (Math.random() - 0.5) * 0.02;
-        const dagY = 0.16 + ((k + 0.5) / count) * 0.68 + (Math.random() - 0.5) * 0.025;
-        nodes.push({
-          id: idxCounter,
-          stage: s,
-          slot: k,
-          x: dagX,
-          y: dagY,
-          vx: 0,
-          vy: 0,
-          dagX,
-          dagY,
-          ensX: dagX,
-          ensY: dagY,
-          r: idxCounter < 7 ? 2.6 : 1.9,
-          energy: Math.random() * 0.25,
-          phase: Math.random() * Math.PI * 2,
-          trail: []
-        });
-        idxCounter++;
-      }
-    }
-
-    function computeEnsembleTargets(timeSec) {
-      const cx = width > 860 ? 0.64 : 0.50;
-      const cy = 0.45;
-      const aspect = height > 0 ? width / height : 1.8;
-      const r1Y = 0.23;
-      const r1X = r1Y / Math.max(1.05, aspect * 0.62);
-
-      nodes[0].ensX = cx;
-      nodes[0].ensY = cy;
-
-      for (let h = 1; h <= 6; h++) {
-        const ang = ((h - 1) / 6) * Math.PI * 2 + timeSec * 0.045;
-        nodes[h].ensX = cx + Math.cos(ang) * r1X;
-        nodes[h].ensY = cy + Math.sin(ang) * r1Y;
-      }
-
-      for (let m = 7; m < nodes.length; m++) {
-        const hubIdx = 1 + ((m - 7) % 6);
-        const subSlot = Math.floor((m - 7) / 6);
-        const subAng = subSlot * Math.PI - timeSec * 0.09 + hubIdx;
-        nodes[m].ensX = nodes[hubIdx].ensX + Math.cos(subAng) * (r1X * 0.38);
-        nodes[m].ensY = nodes[hubIdx].ensY + Math.sin(subAng) * (r1Y * 0.38);
-      }
-    }
-
-    const dagEdges = [];
-    for (let s = 0; s < STAGE_COUNTS.length - 1; s++) {
-      const fromNodes = nodes.filter(n => n.stage === s);
-      const toNodes = nodes.filter(n => n.stage === s + 1);
-      fromNodes.forEach(fn => {
-        const sorted = toNodes
-          .slice()
-          .sort((a, b) => Math.abs(a.dagY - fn.dagY) - Math.abs(b.dagY - fn.dagY))
-          .slice(0, 2);
-        sorted.forEach(tn => dagEdges.push({ from: fn.id, to: tn.id }));
-      });
-    }
-
-    const ensEdges = [];
-    for (let h = 1; h <= 6; h++) {
-      ensEdges.push({ from: h, to: 0 });
-      ensEdges.push({ from: h, to: h === 6 ? 1 : h + 1 });
-    }
-    for (let m = 7; m < nodes.length; m++) {
-      const hubIdx = 1 + ((m - 7) % 6);
-      ensEdges.push({ from: m, to: hubIdx });
-    }
-
-    // 10 smooth, clearly visible signal packets
-    const initialEdges = mode === 'ensemble' ? ensEdges : dagEdges;
-    const packets = Array.from({ length: 10 }, (_, i) => ({
-      edgeIdx: i % initialEdges.length,
-      t: Math.random(),
-      speed: 0.0040 + Math.random() * 0.0022,
-      warm: i % 3 === 0
-    }));
-
-    const ripples = [];
-
-    function spawnRipple(px, py) {
-      ripples.push({ x: px, y: py, r: 4, maxR: Math.max(width, height) * 0.46, alpha: 0.38 });
-      nodes.forEach(n => {
-        const d = Math.hypot(n.x * width - px, n.y * height - py);
-        if (d < 240) n.energy = 0.9;
-        if (mode === 'manifold') {
-          const ang = Math.atan2(n.y * height - py, n.x * width - px);
-          const push = Math.max(0, 1 - d / 300) * 0.0045;
-          n.vx += Math.cos(ang) * push;
-          n.vy += Math.sin(ang) * push;
-        }
-      });
-    }
-
-    // Balanced 2D Gaussian-mixture loss field L(u, v): clearly visible motion without frenzy
-    const wells = [
-      { u: 0.60, v: 0.42, amp: 1.08, sig2: 0.044, sp: 0.115, ph: 0.3 },
-      { u: 0.32, v: 0.66, amp: 0.78, sig2: 0.052, sp: -0.095, ph: 2.1 },
-      { u: 0.76, v: 0.74, amp: 0.72, sig2: 0.038, sp: 0.088, ph: 3.7 },
-      { u: 0.22, v: 0.24, amp: 0.62, sig2: 0.042, sp: 0.102, ph: 5.0 }
-    ];
-
-    function evalBasinDepth(u, v, timeSec) {
-      let val = 0;
-      for (let i = 0; i < wells.length; i++) {
-        const w = wells[i];
-        const wu = w.u + Math.cos(timeSec * w.sp + w.ph) * 0.062;
-        const wv = w.v + Math.sin(timeSec * w.sp * 1.12 + w.ph) * 0.062;
-        const du = u - wu;
-        const dv = v - wv;
-        val += w.amp * Math.exp(-(du * du + dv * dv) / (2 * w.sig2));
-      }
-      if (smoothMouse.strength > 0.01) {
-        const du = u - smoothMouse.u;
-        const dv = v - smoothMouse.v;
-        val += 0.96 * smoothMouse.strength * Math.exp(-(du * du + dv * dv) / (2 * 0.028));
-      }
-      return val;
-    }
-
-    const GRID_W = 50;
-    const GRID_H = 28;
-    const fieldGrid = new Float32Array((GRID_W + 1) * (GRID_H + 1));
-
-    function textEnvelopeFactor(px, py) {
-      const pad = 28;
-      if (px < textBox.x1 - pad || px > textBox.x2 + pad || py < textBox.y1 - pad || py > textBox.y2 + pad) {
-        return 1;
-      }
-      const dx = Math.max(0, textBox.x1 - px, px - textBox.x2);
-      const dy = Math.max(0, textBox.y1 - py, py - textBox.y2);
-      const dist = Math.hypot(dx, dy);
-      const t = Math.min(1, dist / pad);
-      // Soften gently to 44% directly behind text so contours stay visible yet readable
-      return 0.44 + 0.56 * t;
-    }
-
-    function drawMarchingContours(timeSec, alphaScale, primaryRGB, terraRGB, lineRGB) {
-      for (let j = 0; j <= GRID_H; j++) {
-        const v = j / GRID_H;
-        const rowOff = j * (GRID_W + 1);
-        for (let i = 0; i <= GRID_W; i++) {
-          fieldGrid[rowOff + i] = evalBasinDepth(i / GRID_W, v, timeSec);
-        }
-      }
-
-      const levels = mode === 'manifold'
-        ? [0.24, 0.40, 0.57, 0.75, 0.95, 1.16]
-        : [0.42, 0.78];
-
-      const cellW = width / GRID_W;
-      const cellH = height / GRID_H;
-
-      for (let li = 0; li < levels.length; li++) {
-        const iso = levels[li];
-        const isInner = li >= levels.length - 2;
-        const isMid = li >= levels.length - 4 && !isInner;
-        const rgb = isInner ? terraRGB : (isMid ? primaryRGB : lineRGB);
-        const peakAlpha = (isInner ? 0.33 : (isMid ? 0.25 : 0.18)) * alphaScale;
-        if (peakAlpha < 0.015) continue;
-
-        ctx.lineWidth = isInner ? 1.35 : 1.08;
-
-        for (let j = 0; j < GRID_H; j++) {
-          const r0 = j * (GRID_W + 1);
-          const r1 = (j + 1) * (GRID_W + 1);
-          const y0 = j * cellH;
-          const y1 = y0 + cellH;
-          const midY = (y0 + y1) * 0.5;
-
-          for (let i = 0; i < GRID_W; i++) {
-            const v0 = fieldGrid[r0 + i];
-            const v1 = fieldGrid[r0 + i + 1];
-            const v2 = fieldGrid[r1 + i + 1];
-            const v3 = fieldGrid[r1 + i];
-
-            let mask = 0;
-            if (v0 >= iso) mask |= 1;
-            if (v1 >= iso) mask |= 2;
-            if (v2 >= iso) mask |= 4;
-            if (v3 >= iso) mask |= 8;
-            if (mask === 0 || mask === 15) continue;
-
-            const x0 = i * cellW;
-            const x1 = x0 + cellW;
-            const env = textEnvelopeFactor((x0 + x1) * 0.5, midY);
-            const segAlpha = peakAlpha * env;
-            if (segAlpha < 0.008) continue;
-
-            const topX = x0 + ((iso - v0) / (v1 - v0 || 1e-5)) * cellW;
-            const rightY = y0 + ((iso - v1) / (v2 - v1 || 1e-5)) * cellH;
-            const botX = x0 + ((iso - v3) / (v2 - v3 || 1e-5)) * cellW;
-            const leftY = y0 + ((iso - v0) / (v3 - v0 || 1e-5)) * cellH;
-
-            ctx.strokeStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${segAlpha.toFixed(3)})`;
-            ctx.beginPath();
-            switch (mask) {
-              case 1:
-              case 14:
-                ctx.moveTo(x0, leftY); ctx.lineTo(topX, y0); break;
-              case 2:
-              case 13:
-                ctx.moveTo(topX, y0); ctx.lineTo(x1, rightY); break;
-              case 3:
-              case 12:
-                ctx.moveTo(x0, leftY); ctx.lineTo(x1, rightY); break;
-              case 4:
-              case 11:
-                ctx.moveTo(x1, rightY); ctx.lineTo(botX, y1); break;
-              case 5:
-                ctx.moveTo(x0, leftY); ctx.lineTo(topX, y0);
-                ctx.moveTo(x1, rightY); ctx.lineTo(botX, y1); break;
-              case 6:
-              case 9:
-                ctx.moveTo(topX, y0); ctx.lineTo(botX, y1); break;
-              case 7:
-              case 8:
-                ctx.moveTo(x0, leftY); ctx.lineTo(botX, y1); break;
-              case 10:
-                ctx.moveTo(topX, y0); ctx.lineTo(x1, rightY);
-                ctx.moveTo(x0, leftY); ctx.lineTo(botX, y1); break;
-            }
-            ctx.stroke();
-          }
-        }
-      }
-    }
-
-    function measureHeroBounds() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = hero.clientWidth;
-      height = hero.clientHeight;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const heroRect = hero.getBoundingClientRect();
-      const h1 = document.getElementById('hero-headline');
-      const sub = document.getElementById('hero-sub');
-      if (h1 && sub && heroRect.width > 0) {
-        const r1 = h1.getBoundingClientRect();
-        const r2 = sub.getBoundingClientRect();
-        // Tightly bound only the H1 + intro text (not the entire width or quick-links)
-        textBox.x1 = Math.min(r1.left, r2.left) - heroRect.left;
-        textBox.y1 = r1.top - heroRect.top;
-        textBox.x2 = Math.min(heroRect.width * 0.58, Math.max(r1.right, r2.right) - heroRect.left);
-        textBox.y2 = r2.bottom - heroRect.top;
-      }
-    }
-
-    function setMode(nextMode) {
-      if (!VALID_MODES.includes(nextMode)) return;
-      mode = nextMode;
-      writePref(STORAGE_SIM_MODE_KEY, nextMode);
-      syncSimUI(nextMode);
-      // Collapse menu immediately after selection
-      closeTuner();
-
-      packets.forEach((p, idx) => {
-        const edgePool = nextMode === 'ensemble' ? ensEdges : dagEdges;
-        p.edgeIdx = idx % edgePool.length;
-      });
-      if (nextMode === 'manifold') {
-        nodes.forEach(n => { n.trail = []; n.vx = 0; n.vy = 0; });
-      }
-    }
-
-    simOpts.forEach(btn => {
-      btn.addEventListener('click', e => {
-        e.stopPropagation();
-        setMode(btn.dataset.mode);
-      });
-    });
-
-    // Teach Me Modal Controller
-    const teachBtn = document.getElementById('btn-teach-me');
-    const teachBackdrop = document.getElementById('teach-backdrop');
-    const teachClose = document.getElementById('teach-close');
-
-    function openTeachModal() {
-      closeTuner();
-      if (!teachBackdrop) return;
-      teachBackdrop.hidden = false;
-      document.body.style.overflow = 'hidden';
-      if (teachClose) requestAnimationFrame(() => teachClose.focus());
-    }
-
-    function closeTeachModal() {
-      if (!teachBackdrop || teachBackdrop.hidden) return;
-      teachBackdrop.hidden = true;
-      document.body.style.overflow = '';
-    }
-
-    if (teachBtn) {
-      teachBtn.addEventListener('click', e => {
-        e.stopPropagation();
-        openTeachModal();
-      });
-    }
-    if (teachClose) {
-      teachClose.addEventListener('click', closeTeachModal);
-    }
-    if (teachBackdrop) {
-      teachBackdrop.addEventListener('click', e => {
-        if (e.target === teachBackdrop) closeTeachModal();
-      });
-      teachBackdrop.querySelectorAll('[data-try-mode]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          closeTeachModal();
-          setMode(btn.dataset.tryMode);
-        });
-      });
-    }
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && teachBackdrop && !teachBackdrop.hidden) {
-        e.preventDefault();
-        closeTeachModal();
+      },
+      howToConfig: {
+        menuLabel: 'Teach Me',
+        menuMeta: 'Guide →',
+        kicker: 'Data Science & Multi-Agent Concepts',
+        title: 'How the Hero Simulations Work',
+        repoLabel: 'github.com/Barqawiz/neural-canvas ↗',
+        repoUrl: 'https://github.com/Barqawiz/neural-canvas'
       }
     });
 
-    labController.openTeachModal = openTeachModal;
-
-    hero.addEventListener('mousemove', e => {
-      const r = hero.getBoundingClientRect();
-      mouse.x = e.clientX - r.left;
-      mouse.y = e.clientY - r.top;
-      mouse.inside = true;
-    }, { passive: true });
-
-    hero.addEventListener('mouseleave', () => {
-      mouse.inside = false;
-    });
-
-    hero.addEventListener('click', e => {
-      if (e.target && e.target.closest && e.target.closest('a, button, input, video, .hero-portrait-card')) {
-        return;
-      }
-      const r = hero.getBoundingClientRect();
-      spawnRipple(e.clientX - r.left, e.clientY - r.top);
-    });
-
-    window.addEventListener('resize', measureHeroBounds);
-    measureHeroBounds();
-
-    labController.setSimMode = setMode;
-    labController.triggerHeroPulse = () => spawnRipple(width * 0.62, height * 0.45);
-
-    const obs = new IntersectionObserver(entries => {
-      visible = entries[0].isIntersecting;
-    });
-    obs.observe(hero);
-
-    function renderFrame(nowMs) {
-      const timeSec = nowMs * 0.001;
-
-      if (visible && width > 0 && height > 0) {
-        // Responsive yet smooth cursor attraction on the manifold
-        if (mouse.inside) {
-          smoothMouse.u += (mouse.x / width - smoothMouse.u) * 0.075;
-          smoothMouse.v += (mouse.y / height - smoothMouse.v) * 0.075;
-          smoothMouse.strength += (1 - smoothMouse.strength) * 0.065;
-        } else {
-          smoothMouse.strength += (0 - smoothMouse.strength) * 0.04;
-        }
-
-        const isLab = document.documentElement.dataset.surface === 'lab';
-        const primaryRGB = isLab ? [124, 168, 216] : [30, 67, 110];
-        const terraRGB = isLab ? [232, 114, 70] : [194, 65, 12];
-        const lineRGB = isLab ? [118, 122, 132] : [132, 126, 114];
-
-        ctx.clearRect(0, 0, width, height);
-
-        const targetContour = mode === 'manifold' ? 1.0 : 0.35;
-        contourMix += (targetContour - contourMix) * 0.06;
-        drawMarchingContours(timeSec, contourMix, primaryRGB, terraRGB, lineRGB);
-
-        if (mode === 'ensemble') {
-          computeEnsembleTargets(timeSec);
-        }
-
-        if (mode === 'manifold') {
-          // 14 smooth SGD optimizer particles gliding visibly down the contour valleys
-          const activeCount = 14;
-          const epsP = 0.01;
-          for (let i = 0; i < activeCount; i++) {
-            const n = nodes[i];
-            const du = (evalBasinDepth(n.x + epsP, n.y, timeSec) - evalBasinDepth(n.x - epsP, n.y, timeSec)) / (2 * epsP);
-            const dv = (evalBasinDepth(n.x, n.y + epsP, timeSec) - evalBasinDepth(n.x, n.y - epsP, timeSec)) / (2 * epsP);
-
-            n.vx = n.vx * 0.915 + du * 0.00024 + Math.cos(timeSec * 0.65 + n.phase) * 0.00003;
-            n.vy = n.vy * 0.915 + dv * 0.00024 + Math.sin(timeSec * 0.65 + n.phase) * 0.00003;
-            n.x += n.vx;
-            n.y += n.vy;
-
-            const speed = Math.hypot(n.vx, n.vy);
-            if (speed < 0.00010 || n.x < 0.03 || n.x > 0.97 || n.y < 0.05 || n.y > 0.95) {
-              if (Math.random() < 0.022 || n.x < 0.01 || n.x > 0.99 || n.y < 0.02 || n.y > 0.98) {
-                const edgeAngle = Math.random() * Math.PI * 2;
-                n.x = 0.54 + Math.cos(edgeAngle) * (0.30 + Math.random() * 0.14);
-                n.y = 0.48 + Math.sin(edgeAngle) * (0.30 + Math.random() * 0.12);
-                n.vx = 0;
-                n.vy = 0;
-                n.trail = [];
-              }
-            }
-
-            n.trail.push({ x: n.x * width, y: n.y * height });
-            if (n.trail.length > 16) n.trail.shift();
-            n.energy *= 0.96;
-          }
-
-          // Draw clearly visible, silky SGD momentum trails
-          for (let i = 0; i < activeCount; i++) {
-            const n = nodes[i];
-            if (n.trail.length < 2) continue;
-            const rgb = i % 3 === 0 ? terraRGB : primaryRGB;
-            for (let k = 1; k < n.trail.length; k++) {
-              const p0 = n.trail[k - 1];
-              const p1 = n.trail[k];
-              const frac = k / n.trail.length;
-              const env = textEnvelopeFactor(p1.x, p1.y);
-              ctx.strokeStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${(frac * 0.38 * env).toFixed(3)})`;
-              ctx.lineWidth = 1.0 + frac * 1.1;
-              ctx.beginPath();
-              ctx.moveTo(p0.x, p0.y);
-              ctx.lineTo(p1.x, p1.y);
-              ctx.stroke();
-            }
-            const head = n.trail[n.trail.length - 1];
-            const envH = textEnvelopeFactor(head.x, head.y);
-            ctx.fillStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${(0.58 * envH).toFixed(3)})`;
-            ctx.beginPath();
-            ctx.arc(head.x, head.y, 2.35, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        } else {
-          // Spring-tethered graph physics for DAG and 6-Agent Ring
-          for (let i = 0; i < nodes.length; i++) {
-            const n = nodes[i];
-            const baseTX = mode === 'dag' ? n.dagX : n.ensX;
-            const baseTY = mode === 'dag' ? n.dagY : n.ensY;
-            const breatheX = Math.cos(timeSec * 0.72 + n.phase) * 0.0055;
-            const breatheY = Math.sin(timeSec * 0.65 + n.phase) * 0.0065;
-            let tx = baseTX + breatheX;
-            let ty = baseTY + breatheY;
-
-            if (mouse.inside) {
-              const dx = mouse.x - n.x * width;
-              const dy = mouse.y - n.y * height;
-              const d = Math.hypot(dx, dy);
-              if (d < 200 && d > 1) {
-                const pull = (1 - d / 200) * 0.024;
-                tx += (dx / width) * pull;
-                ty += (dy / height) * pull;
-              }
-            }
-
-            n.vx = (n.vx + (tx - n.x) * 0.075) * 0.77;
-            n.vy = (n.vy + (ty - n.y) * 0.075) * 0.77;
-            n.x += n.vx;
-            n.y += n.vy;
-            n.energy *= 0.95;
-          }
-
-          const activeEdges = mode === 'ensemble' ? ensEdges : dagEdges;
-
-          if (mode === 'ensemble') {
-            const cx = nodes[0].x * width;
-            const cy = nodes[0].y * height;
-            const rx = Math.hypot(nodes[1].x * width - cx, nodes[1].y * height - cy);
-            ctx.save();
-            ctx.strokeStyle = `rgba(${primaryRGB[0]}, ${primaryRGB[1]}, ${primaryRGB[2]}, 0.16)`;
-            ctx.setLineDash([4, 5]);
-            ctx.lineWidth = 1.1;
-            ctx.beginPath();
-            ctx.arc(cx, cy, rx, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.restore();
-          }
-
-          for (let e = 0; e < activeEdges.length; e++) {
-            const ed = activeEdges[e];
-            const a = nodes[ed.from];
-            const b = nodes[ed.to];
-            const ax = a.x * width, ay = a.y * height;
-            const bx = b.x * width, by = b.y * height;
-            const env = textEnvelopeFactor((ax + bx) * 0.5, (ay + by) * 0.5);
-            const alpha = (0.175 + Math.max(a.energy, b.energy) * 0.18) * env;
-
-            ctx.strokeStyle = `rgba(${primaryRGB[0]}, ${primaryRGB[1]}, ${primaryRGB[2]}, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = 1.15;
-            ctx.beginPath();
-            if (mode === 'dag') {
-              const midX = (ax + bx) * 0.5;
-              ctx.moveTo(ax, ay);
-              ctx.bezierCurveTo(midX, ay, midX, by, bx, by);
-            } else {
-              ctx.moveTo(ax, ay);
-              ctx.lineTo(bx, by);
-            }
-            ctx.stroke();
-          }
-
-          if (!reducedMotion) {
-            for (let p = 0; p < packets.length; p++) {
-              const pkt = packets[p];
-              const ed = activeEdges[pkt.edgeIdx % activeEdges.length];
-              pkt.t += pkt.speed;
-              if (pkt.t >= 1) {
-                pkt.t = 0;
-                nodes[ed.to].energy = 0.85;
-                const nextCandidates = [];
-                for (let k = 0; k < activeEdges.length; k++) {
-                  if (activeEdges[k].from === ed.to) nextCandidates.push(k);
-                }
-                pkt.edgeIdx = nextCandidates.length
-                  ? nextCandidates[Math.floor(Math.random() * nextCandidates.length)]
-                  : Math.floor(Math.random() * activeEdges.length);
-              }
-
-              const curEd = activeEdges[pkt.edgeIdx % activeEdges.length];
-              const a = nodes[curEd.from];
-              const b = nodes[curEd.to];
-              const ax = a.x * width, ay = a.y * height;
-              const bx = b.x * width, by = b.y * height;
-              const t = pkt.t;
-              let px, py;
-
-              if (mode === 'dag') {
-                const mx = (ax + bx) * 0.5;
-                const mt = 1 - t;
-                px = mt * mt * mt * ax + 3 * mt * mt * t * mx + 3 * mt * t * t * mx + t * t * t * bx;
-                py = mt * mt * mt * ay + 3 * mt * mt * t * ay + 3 * mt * t * t * by + t * t * t * by;
-              } else {
-                px = ax + (bx - ax) * t;
-                py = ay + (by - ay) * t;
-              }
-
-              const env = textEnvelopeFactor(px, py);
-              const rgb = pkt.warm ? terraRGB : primaryRGB;
-              ctx.fillStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${(0.72 * env).toFixed(3)})`;
-              ctx.beginPath();
-              ctx.arc(px, py, 2.45, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
-
-          for (let i = 0; i < nodes.length; i++) {
-            const n = nodes[i];
-            const px = n.x * width;
-            const py = n.y * height;
-            const env = textEnvelopeFactor(px, py);
-            const rgb = (i === 0 || n.energy > 0.45) ? terraRGB : primaryRGB;
-            const nodeAlpha = Math.min(0.75, (0.40 + n.energy * 0.35) * env);
-
-            if (n.energy > 0.18) {
-              ctx.strokeStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${(n.energy * 0.28 * env).toFixed(3)})`;
-              ctx.lineWidth = 1;
-              ctx.beginPath();
-              ctx.arc(px, py, n.r + 2.5 + (1 - n.energy) * 4, 0, Math.PI * 2);
-              ctx.stroke();
-            }
-
-            ctx.fillStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${nodeAlpha.toFixed(3)})`;
-            ctx.beginPath();
-            ctx.arc(px, py, n.r, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-
-        // Crisp Interactive Click Ripples
-        for (let r = ripples.length - 1; r >= 0; r--) {
-          const rp = ripples[r];
-          rp.r += 3.8;
-          rp.alpha *= 0.96;
-          if (rp.alpha < 0.012 || rp.r > rp.maxR) {
-            ripples.splice(r, 1);
-            continue;
-          }
-          ctx.strokeStyle = `rgba(${terraRGB[0]}, ${terraRGB[1]}, ${terraRGB[2]}, ${rp.alpha.toFixed(3)})`;
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-      }
-
-      if (!reducedMotion) {
-        requestAnimationFrame(renderFrame);
-      }
-    }
-
-    requestAnimationFrame(renderFrame);
+    labController.setSimMode = m => instance.setMode(m);
+    labController.openTeachModal = () => instance.openHowTo();
+    labController.triggerHeroPulse = () => instance.pulse();
+    return instance;
   }
 
   /* ---------- 9. Instant Command-K Palette (Built 100% from Loaded Portfolio Data) ---------- */
@@ -1816,17 +1212,23 @@
     initScrollAndNavAnimations();
     initRevealAndCounters();
     initTactilePhysics();
-    initHeroDataScienceLab();
+    const heroSim = await initHeroDataScienceLab(site.heroSimulation);
 
-    // Build Command-K Index strictly from loaded content + simulation controls
-    const cmdEntries = [
-      {
+    // Build Command-K Index strictly from loaded content + enabled simulation controls
+    const enabledModes = heroSim ? heroSim.getEnabledModes() : ['manifold', 'dag', 'ensemble'];
+    const showHowTo = !site.heroSimulation || site.heroSimulation.showHowTo !== false;
+    const cmdEntries = [];
+
+    if (showHowTo) {
+      cmdEntries.push({
         title: 'Teach Me: How the Hero Simulations Work',
         kind: 'Guide',
         keywords: 'teach me explain loss manifold dag ieee ring guide',
         run: () => { if (labController.openTeachModal) labController.openTeachModal(); }
-      },
-      {
+      });
+    }
+    if (enabledModes.includes('manifold')) {
+      cmdEntries.push({
         title: '01 · Loss Manifold L(θ)',
         kind: 'Simulation',
         keywords: 'data science gradient descent loss contour manifold sgd',
@@ -1834,8 +1236,10 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
           if (labController.setSimMode) labController.setSimMode('manifold');
         }
-      },
-      {
+      });
+    }
+    if (enabledModes.includes('dag')) {
+      cmdEntries.push({
         title: '02 · Multi-Agent DAG Topology',
         kind: 'Simulation',
         keywords: 'graph dag agents pydata intellinode',
@@ -1843,8 +1247,10 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
           if (labController.setSimMode) labController.setSimMode('dag');
         }
-      },
-      {
+      });
+    }
+    if (enabledModes.includes('ensemble')) {
+      cmdEntries.push({
         title: '03 · 6-Agent Consensus Ring',
         kind: 'Simulation',
         keywords: 'ieee governance ensemble ring consensus',
@@ -1852,7 +1258,9 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
           if (labController.setSimMode) labController.setSimMode('ensemble');
         }
-      },
+      });
+    }
+    cmdEntries.push(
       {
         title: 'Switch Surface: Warm Paper / Graphite Lab',
         kind: 'Theme',
@@ -1865,7 +1273,7 @@
         keywords: 'email contact consultation mcp',
         run: () => { if (labController.copyEmail) labController.copyEmail(); }
       }
-    ];
+    );
 
     (site.navigation || []).forEach(nav => {
       cmdEntries.push({
