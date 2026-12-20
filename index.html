@@ -205,7 +205,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/style.css?v=20261219r" />
+  <link rel="stylesheet" href="./css/style.css?v=20261220a" />
   <script>
     try {
       if (localStorage.getItem('ahmadai_surface') === 'lab') {
@@ -243,40 +243,6 @@
     <section class="hero" id="hero-section">
       <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-inner">
-        <!-- Zero-row floating simulation settings icon (peeks once on load, collapses after selection) -->
-        <div class="sim-tuner" id="sim-tuner">
-          <button type="button" class="sim-trigger" id="sim-trigger" aria-expanded="false" aria-controls="sim-popover" title="Switch scientific background simulation">
-            <svg class="sim-gear-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <line x1="2" y1="4.5" x2="14" y2="4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
-              <circle cx="5.5" cy="4.5" r="1.8" fill="var(--card)" stroke="var(--accent-terra)" stroke-width="1.4" />
-              <line x1="2" y1="11.5" x2="14" y2="11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
-              <circle cx="10.5" cy="11.5" r="1.8" fill="var(--card)" stroke="var(--accent-primary)" stroke-width="1.4" />
-            </svg>
-            <span class="sim-code" id="sim-active-code">01</span>
-            <span class="sim-slip" id="sim-slip">· Loss Manifold</span>
-          </button>
-          <div class="sim-popover" id="sim-popover" role="menu" aria-label="Scientific Background Simulation">
-            <div class="sim-pop-head">Simulation Mode</div>
-            <button type="button" role="menuitemradio" class="sim-opt active" data-mode="manifold" data-code="01" data-label="Loss Manifold" aria-checked="true">
-              <span class="sim-opt-left"><code>01</code> <strong>Loss Manifold</strong></span>
-              <span class="sim-opt-meta">∇L(θ)</span>
-            </button>
-            <button type="button" role="menuitemradio" class="sim-opt" data-mode="dag" data-code="02" data-label="Multi-Agent DAG" aria-checked="false">
-              <span class="sim-opt-left"><code>02</code> <strong>Multi-Agent DAG</strong></span>
-              <span class="sim-opt-meta">Graph</span>
-            </button>
-            <button type="button" role="menuitemradio" class="sim-opt" data-mode="ensemble" data-code="03" data-label="6-Agent Ring" aria-checked="false">
-              <span class="sim-opt-left"><code>03</code> <strong>6-Agent Ring</strong></span>
-              <span class="sim-opt-meta">IEEE</span>
-            </button>
-            <div class="sim-pop-divider" role="separator"></div>
-            <button type="button" role="menuitem" class="sim-teach-btn" id="btn-teach-me">
-              <span class="sim-opt-left"><code>?</code> <strong>Teach Me</strong></span>
-              <span class="sim-opt-meta">Guide →</span>
-            </button>
-          </div>
-        </div>
-
         <div class="hero-split" id="hero-split">
           <div class="hero-main-col">
             <span class="eyebrow hero-anim" id="hero-eyebrow"></span>
@@ -374,118 +340,15 @@
     </div>
   </div>
 
-  <!-- Teach Me Popup: Interactive Data Science & Multi-Agent Concept Guide -->
-  <div id="teach-backdrop" class="teach-backdrop" hidden>
-    <div class="teach-modal" role="dialog" aria-modal="true" aria-labelledby="teach-title">
-      <div class="teach-head">
-        <div>
-          <span class="kept-kicker" style="margin-bottom:3px;">Data Science &amp; Multi-Agent Concepts</span>
-          <h3 id="teach-title">How the Hero Simulations Work</h3>
-        </div>
-        <button type="button" class="teach-close" id="teach-close" aria-label="Close concept guide">ESC</button>
-      </div>
-      <div class="teach-grid">
-        <!-- 01: Loss Manifold -->
-        <article class="teach-card">
-          <div>
-            <div class="teach-card-top">
-              <span><code>01</code> <strong>Loss Manifold</strong></span>
-              <span class="teach-tag">-∇L(θ)</span>
-            </div>
-            <svg viewBox="0 0 220 124" class="teach-svg" aria-hidden="true">
-              <ellipse cx="132" cy="58" rx="72" ry="41" fill="none" stroke="var(--line)" stroke-width="1.3" />
-              <ellipse cx="135" cy="58" rx="51" ry="29" fill="none" stroke="var(--accent-primary)" stroke-opacity="0.4" stroke-width="1.4" />
-              <ellipse cx="138" cy="58" rx="31" ry="17.5" fill="none" stroke="var(--accent-primary)" stroke-opacity="0.75" stroke-width="1.5" />
-              <ellipse cx="140" cy="58" rx="13" ry="7.5" fill="none" stroke="var(--accent-terra)" stroke-width="1.7" />
-              <circle cx="140" cy="58" r="3.4" fill="var(--accent-terra)" />
-              <path d="M 28 25 C 62 31, 94 48, 135 57" fill="none" stroke="var(--accent-primary)" stroke-width="1.8" class="teach-flow" />
-              <circle cx="28" cy="25" r="3.4" fill="var(--accent-primary)" />
-              <text x="12" y="16" fill="var(--ink-muted)" font-size="10.5" font-family="var(--mono)">High error</text>
-              <text x="114" y="114" fill="var(--ink)" font-size="10.5" font-family="var(--mono)">Min L(θ)</text>
-            </svg>
-            <p>Shows how a machine learning model learns during training. The nested rings work like elevation lines on a map: <strong>outer rings represent high error and the inner ring marks the minimum loss L(θ)</strong>. Moving dots step downhill into that lowest-error valley, and moving your mouse moves that target valley across the page.</p>
-          </div>
-          <div class="teach-actions">
-            <button type="button" class="teach-try-btn" data-try-mode="manifold">Preview 01 →</button>
-          </div>
-        </article>
-
-        <!-- 02: Multi-Agent DAG -->
-        <article class="teach-card">
-          <div>
-            <div class="teach-card-top">
-              <span><code>02</code> <strong>Multi-Agent DAG</strong></span>
-              <span class="teach-tag">Graph</span>
-            </div>
-            <svg viewBox="0 0 220 124" class="teach-svg" aria-hidden="true">
-              <path d="M 26 60 C 54 60, 54 28, 86 28" fill="none" stroke="var(--accent-primary)" stroke-width="1.5" class="teach-flow" />
-              <path d="M 26 60 C 54 60, 54 60, 86 60" fill="none" stroke="var(--accent-primary)" stroke-width="1.5" class="teach-flow" />
-              <path d="M 26 60 C 54 60, 54 92, 86 92" fill="none" stroke="var(--accent-primary)" stroke-width="1.5" class="teach-flow" />
-              <path d="M 86 28 C 116 28, 116 44, 146 44" fill="none" stroke="var(--accent-primary)" stroke-width="1.5" class="teach-flow" />
-              <path d="M 86 60 C 116 60, 116 44, 146 44" fill="none" stroke="var(--accent-primary)" stroke-width="1.5" class="teach-flow" />
-              <path d="M 86 60 C 116 60, 116 76, 146 76" fill="none" stroke="var(--accent-terra)" stroke-width="1.5" class="teach-flow" />
-              <path d="M 86 92 C 116 92, 116 76, 146 76" fill="none" stroke="var(--accent-terra)" stroke-width="1.5" class="teach-flow" />
-              <path d="M 146 44 C 170 44, 172 60, 194 60" fill="none" stroke="var(--accent-terra)" stroke-width="1.7" class="teach-flow" />
-              <path d="M 146 76 C 170 76, 172 60, 194 60" fill="none" stroke="var(--accent-terra)" stroke-width="1.7" class="teach-flow" />
-              <circle cx="26" cy="60" r="4.8" fill="var(--accent-primary)" />
-              <circle cx="86" cy="28" r="4.2" fill="var(--accent-primary)" />
-              <circle cx="86" cy="60" r="4.2" fill="var(--accent-primary)" />
-              <circle cx="86" cy="92" r="4.2" fill="var(--accent-primary)" />
-              <circle cx="146" cy="44" r="4.2" fill="var(--accent-terra)" />
-              <circle cx="146" cy="76" r="4.2" fill="var(--accent-terra)" />
-              <circle cx="194" cy="60" r="5.2" fill="var(--accent-terra)" />
-              <text x="11" y="114" fill="var(--ink-muted)" font-size="10.5" font-family="var(--mono)">Input</text>
-              <text x="68" y="114" fill="var(--ink-muted)" font-size="10.5" font-family="var(--mono)">Agents</text>
-              <text x="133" y="114" fill="var(--ink-muted)" font-size="10.5" font-family="var(--mono)">Eval</text>
-              <text x="180" y="114" fill="var(--ink)" font-size="10.5" font-family="var(--mono)">Out</text>
-            </svg>
-            <p>Models a <strong>Directed Acyclic Graph (DAG)</strong> pipeline where tasks move forward in stages with zero infinite loops. Signals pass left-to-right from input and retrieval (RAG) to parallel specialist agents, evaluation guardrails, and final output.</p>
-          </div>
-          <div class="teach-actions">
-            <a class="ext-link" href="https://www.intellinode.ai/docs/python/flows/get-started" target="_blank" rel="noopener">IntelliNode Flows ↗</a>
-            <button type="button" class="teach-try-btn" data-try-mode="dag">Preview 02 →</button>
-          </div>
-        </article>
-
-        <!-- 03: 6-Agent Ring -->
-        <article class="teach-card">
-          <div>
-            <div class="teach-card-top">
-              <span><code>03</code> <strong>6-Agent Ring</strong></span>
-              <span class="teach-tag">IEEE</span>
-            </div>
-            <svg viewBox="0 0 220 124" class="teach-svg" aria-hidden="true">
-              <circle cx="110" cy="62" r="42" fill="none" stroke="var(--line)" stroke-dasharray="4 4" stroke-width="1.3" />
-              <line x1="110" y1="20" x2="110" y2="62" stroke="var(--accent-primary)" stroke-width="1.5" class="teach-flow" />
-              <line x1="146" y1="41" x2="110" y2="62" stroke="var(--accent-primary)" stroke-width="1.5" class="teach-flow" />
-              <line x1="146" y1="83" x2="110" y2="62" stroke="var(--accent-primary)" stroke-width="1.5" class="teach-flow" />
-              <line x1="110" y1="104" x2="110" y2="62" stroke="var(--accent-primary)" stroke-width="1.5" class="teach-flow" />
-              <line x1="74" y1="83" x2="110" y2="62" stroke="var(--accent-primary)" stroke-width="1.5" class="teach-flow" />
-              <line x1="74" y1="41" x2="110" y2="62" stroke="var(--accent-primary)" stroke-width="1.5" class="teach-flow" />
-              <circle cx="110" cy="20" r="4.3" fill="var(--accent-primary)" />
-              <circle cx="146" cy="41" r="4.3" fill="var(--accent-primary)" />
-              <circle cx="146" cy="83" r="4.3" fill="var(--accent-primary)" />
-              <circle cx="110" cy="104" r="4.3" fill="var(--accent-primary)" />
-              <circle cx="74" cy="83" r="4.3" fill="var(--accent-primary)" />
-              <circle cx="74" cy="41" r="4.3" fill="var(--accent-primary)" />
-              <circle cx="110" cy="62" r="6.2" fill="var(--accent-terra)" />
-              <text x="156" y="66" fill="var(--ink)" font-size="10.5" font-family="var(--mono)">Hub</text>
-            </svg>
-            <p>Represents a collaborative <strong>6-agent consensus architecture</strong> from peer-reviewed clinical AI research. Six specialist agent clusters surround a central governance hub, cross-checking signals around the ring and reporting to the hub to verify predictions.</p>
-          </div>
-          <div class="teach-actions">
-            <a class="ext-link" href="https://ieeexplore.ieee.org/document/11177136" target="_blank" rel="noopener">IEEE CIBCB Paper ↗</a>
-            <button type="button" class="teach-try-btn" data-try-mode="ensemble">Preview 03 →</button>
-          </div>
-        </article>
-      </div>
-    </div>
-  </div>
-
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <!-- Published neural-canvas header module from npm via jsDelivr (+ local fallback for file:// preview) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/neural-canvas@0.1.0/dist/neural-canvas.min.js"
+    onerror="var s=document.createElement('script');s.src='./js/vendor/neural-canvas.min.js';document.head.appendChild(s);"
+  ></script>
   <!-- Optional offline/file:// bundle generated from ./content/ so local double-click works alongside GitHub Pages HTTP fetch -->
-  <script src="./js/content-fallback.js?v=20261219r"></script>
-  <script src="./js/app.js?v=20261219r"></script>
+  <script src="./js/content-fallback.js?v=20261220a"></script>
+  <script src="./js/app.js?v=20261220a"></script>
 </body>
 </html>
