@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const CACHE_VER = '20261220a';
+  const CACHE_VER = '20261220b';
   const STORAGE_SURFACE_KEY = 'ahmadai_surface';
   const STORAGE_SIM_MODE_KEY = 'ahmadai_sim_mode';
 
