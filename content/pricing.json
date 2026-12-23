@@ -1,0 +1,53 @@
+{
+  "eyebrow": "MCP & Plugin Services",
+  "heading": "Packages and prices",
+  "intro": "I make your product work with ChatGPT and Claude through a compatible plugin and MCP server.",
+  "contactEmail": "iamspacecome@gmail.com",
+  "contactLabel": "Email me →",
+  "contactSubject": "ChatGPT & Claude MCP Plugin Inquiry",
+  "cards": [
+    {
+      "id": "plugin-ready",
+      "title": "Plugin ready",
+      "price": "from €1,900",
+      "audience": "For 1 app that already has an MCP server (up to 6 tools).",
+      "bullets": [
+        "Review against current ChatGPT and Claude requirements.",
+        "Clear tool names, schemas, and descriptions.",
+        "Testing with real customer questions.",
+        "Submission files prepared, plus one round of changes if reviewers ask."
+      ],
+      "ctaLabel": "Ask about Plugin ready →",
+      "subject": "Inquiry: Plugin ready (from €1,900)"
+    },
+    {
+      "id": "mcp-and-plugin",
+      "featured": true,
+      "title": "MCP server and plugin",
+      "price": "from €3,900",
+      "audience": "For 1 app starting from zero on an existing REST API.",
+      "bullets": [
+        "Secure, read-only MCP server (up to 6 tools).",
+        "Plugin setup compatible with ChatGPT and Claude.",
+        "Testing with real customer questions.",
+        "Handover documentation and help with submission."
+      ],
+      "ctaLabel": "Ask about MCP server & plugin →",
+      "subject": "Inquiry: MCP server and plugin (from €3,900)"
+    },
+    {
+      "id": "care-plan",
+      "title": "Care plan",
+      "price": "€490 a month",
+      "audience": "For 1 plugin that is already running.",
+      "bullets": [
+        "Monitoring and up to 3 hours of fixes a month.",
+        "Updates when platform requirements change.",
+        "Monthly check of how AI assistants answer questions about your product."
+      ],
+      "ctaLabel": "Ask about Care plan →",
+      "subject": "Inquiry: Care plan (€490 a month)"
+    }
+  ],
+  "note": "OpenAI and Anthropic decide what appears in their directories, so I can't guarantee a listing. The price covers the work, not approval."
+}

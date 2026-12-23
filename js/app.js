@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const CACHE_VER = '20261220d';
+  const CACHE_VER = '20261223c';
   const STORAGE_SURFACE_KEY = 'ahmadai_surface';
   const STORAGE_SIM_MODE_KEY = 'ahmadai_sim_mode';
 
@@ -28,6 +28,7 @@
   const labController = {
     setSimMode: null,
     openTeachModal: null,
+    openPricingModal: null,
     triggerHeroPulse: null,
     toggleSurface: null,
     copyEmail: null
@@ -169,7 +170,7 @@
     return `<svg class="metric-viz" viewBox="0 0 82 28" aria-hidden="true">${dots}</svg>`;
   }
 
-  function renderAdvisorySection(sectionEl, containerEl, doc) {
+  function renderAdvisorySection(sectionEl, containerEl, doc, hasPricingModal) {
     const { meta, body } = doc;
     if (meta.enabled === false) return;
     sectionEl.hidden = false;
@@ -192,15 +193,24 @@
         </a>`;
     }).join('');
 
+    const actionsHtml = hasPricingModal
+      ? `
+            <button type="button" class="btn-primary-cta" id="btn-open-pricing" data-track="Open Packages and Prices">
+              ${meta.pricingCtaLabel || 'Packages & Prices · From €1,900'}
+            </button>
+            <a class="btn-secondary-cta" href="${meta.ctaUrl || '#'}">${meta.ctaLabel || 'Contact Me →'}</a>
+            <a class="btn-llms" href="./llms.txt" target="_blank" rel="noopener">llms.txt ↗</a>`
+      : `
+            <a class="btn-primary-cta" href="${meta.ctaUrl || '#'}">${meta.ctaLabel || 'Contact Me →'}</a>
+            <a class="btn-llms" href="./llms.txt" target="_blank" rel="noopener">llms.txt ↗</a>`;
+
     containerEl.innerHTML = `
       <div class="advisory-shell spotlight-card reveal-el">
         <div class="adv-copy">
           <span class="kept-kicker" style="margin-bottom:6px;">${meta.eyebrow || ''}</span>
           <h2>${formattedTitle}</h2>
           <p>${formatInlineMarkdown(body)}</p>
-          <div class="adv-cta-actions">
-            <a class="btn-primary-cta magnetic-el" href="${meta.ctaUrl || '#'}">${meta.ctaLabel || 'Work With Me →'}</a>
-            <a class="btn-llms" href="./llms.txt" target="_blank" rel="noopener">llms.txt ↗</a>
+          <div class="adv-cta-actions">${actionsHtml}
           </div>
         </div>
 
@@ -227,6 +237,13 @@
         </div>
       </div>`;
 
+    const openPricingBtn = containerEl.querySelector('#btn-open-pricing');
+    if (openPricingBtn) {
+      openPricingBtn.addEventListener('click', () => {
+        if (labController.openPricingModal) labController.openPricingModal();
+      });
+    }
+
     containerEl.querySelectorAll('.plugin-pill').forEach(pill => {
       const idx = pill.dataset.wireIdx;
       const wire = containerEl.querySelector(`#mcp-wire-${idx}`);
@@ -234,6 +251,111 @@
       pill.addEventListener('mouseenter', () => wire.classList.add('active-wire'));
       pill.addEventListener('mouseleave', () => wire.classList.remove('active-wire'));
     });
+  }
+
+  function initPricingModal(pricingData, fallbackEmail) {
+    const backdrop = document.getElementById('pricing-backdrop');
+    const modal = document.getElementById('pricing-modal');
+    if (!backdrop || !modal || !pricingData) return;
+
+    const email = pricingData.contactEmail || fallbackEmail || '';
+    const cardsHtml = (pricingData.cards || []).map(card => {
+      const bulletsHtml = (card.bullets || [])
+        .map(b => `<li>${formatInlineMarkdown(b)}</li>`)
+        .join('');
+      const subj = encodeURIComponent(card.subject || pricingData.contactSubject || '');
+      const cardCls = card.featured ? 'pkg-card pkg-card-featured' : 'pkg-card';
+      return `
+        <article class="${cardCls}">
+          <div class="pkg-card-body">
+            <div class="pkg-card-head">
+              <h3>${card.title || ''}<span class="sr-only">, </span></h3>
+              <span class="pkg-price">${card.price || ''}</span>
+            </div>
+            <p class="pkg-audience">${card.audience || ''}</p>
+            <ul class="pkg-bullets">${bulletsHtml}</ul>
+          </div>
+          <a class="pkg-card-cta" href="mailto:${email}?subject=${subj}">${card.ctaLabel || 'Contact Me →'}</a>
+        </article>`;
+    }).join('');
+
+    const generalSubj = encodeURIComponent(pricingData.contactSubject || 'ChatGPT & Claude MCP Plugin Inquiry');
+
+    modal.innerHTML = `
+      <div class="pkg-modal-head">
+        <div class="pkg-modal-titles">
+          <span class="kept-kicker">${pricingData.eyebrow || 'MCP & Plugin Services'}</span>
+          <h2 id="pricing-modal-title">${pricingData.heading || 'Packages and prices'}</h2>
+          <p class="pkg-modal-intro">${pricingData.intro || ''}</p>
+        </div>
+        <button type="button" class="pkg-modal-close" id="pricing-close" aria-label="Close packages and prices">
+          <span class="pkg-close-esc">ESC</span>
+          <span class="pkg-close-touch">Close</span>
+        </button>
+      </div>
+      <div class="pkg-grid">${cardsHtml}</div>
+      ${pricingData.note ? `<p class="pkg-note">${pricingData.note}</p>` : ''}
+      <div class="pkg-foot">
+        <span class="pkg-foot-email">Direct contact · <strong>${email}</strong></span>
+        <div class="pkg-foot-actions">
+          <button type="button" class="pkg-copy-btn" id="pkg-copy-email">Copy Email</button>
+          <a class="pkg-mail-btn" href="mailto:${email}?subject=${generalSubj}">${pricingData.contactLabel || 'Email me →'}</a>
+        </div>
+      </div>`;
+
+    let prevOverflow = '';
+    const closeBtn = modal.querySelector('#pricing-close');
+    const copyBtn = modal.querySelector('#pkg-copy-email');
+
+    function openModal() {
+      const cmdk = document.getElementById('cmdk-backdrop');
+      if (cmdk && !cmdk.hidden) cmdk.hidden = true;
+      const cPill = document.getElementById('cursor-pill');
+      if (cPill) cPill.classList.remove('active');
+      if (backdrop.hidden) {
+        prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        backdrop.hidden = false;
+        modal.scrollTop = 0;
+      }
+      if (closeBtn) {
+        requestAnimationFrame(() => closeBtn.focus({ preventScroll: true }));
+      }
+    }
+
+    function closeModal() {
+      if (backdrop.hidden) return;
+      backdrop.hidden = true;
+      document.body.style.overflow = prevOverflow;
+      if (window.location.hash === '#pricing' || window.location.hash === '#packages') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        if (labController.copyEmail) labController.copyEmail();
+      });
+    }
+    backdrop.addEventListener('click', e => {
+      if (e.target === backdrop) closeModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (!backdrop.hidden && e.key === 'Escape') {
+        e.preventDefault();
+        closeModal();
+      }
+    });
+
+    function checkPricingHash() {
+      const h = (window.location.hash || '').toLowerCase();
+      if (h === '#pricing' || h === '#packages') openModal();
+    }
+    window.addEventListener('hashchange', checkPricingHash);
+    checkPricingHash();
+
+    labController.openPricingModal = openModal;
   }
 
   function renderExperienceItem(doc, index) {
@@ -832,16 +954,20 @@
         const t = e.target;
         let nextLabel = '';
         if (t && t.closest) {
-          const accBtn = t.closest('.acc-trigger');
-          if (accBtn) {
-            const item = accBtn.closest('.acc-item');
-            nextLabel = item && item.classList.contains('open') ? 'Close -' : 'Expand +';
-          } else if (t.closest('a.news-card')) {
-            nextLabel = 'Read ↗';
-          } else if (t.closest('.cert-video')) {
-            nextLabel = 'Watch ▶';
-          } else if (t.closest('.plugin-pill')) {
-            nextLabel = 'Plugin ↗';
+          if (t.closest('.pricing-backdrop, .cmdk-backdrop')) {
+            nextLabel = '';
+          } else {
+            const accBtn = t.closest('.acc-trigger');
+            if (accBtn) {
+              const item = accBtn.closest('.acc-item');
+              nextLabel = item && item.classList.contains('open') ? 'Close -' : 'Expand +';
+            } else if (t.closest('a.news-card')) {
+              nextLabel = 'Read ↗';
+            } else if (t.closest('.cert-video')) {
+              nextLabel = 'Watch ▶';
+            } else if (t.closest('.plugin-pill')) {
+              nextLabel = 'Plugin ↗';
+            }
           }
         }
         if (nextLabel !== activeLabel) {
@@ -1135,13 +1261,23 @@
         <div class="metric-lbl">${m.label}</div>
       </div>`).join('');
 
-    // Flagship AI-First & MCP Advisory Section
+    // Flagship AI-First & MCP Advisory Section + Packages & Prices Modal
     if (site.sections.advisory && site.sections.advisory.file) {
+      let pricingData = null;
+      if (site.sections.advisory.pricingFile) {
+        try {
+          pricingData = await loadJSON(site.sections.advisory.pricingFile);
+        } catch (_) {}
+      }
+      if (pricingData) {
+        initPricingModal(pricingData, site.meta.email);
+      }
       const advDoc = parseMarkdownDoc(await loadText(site.sections.advisory.file));
       renderAdvisorySection(
         document.getElementById('ai-first'),
         document.getElementById('advisory-container'),
-        advDoc
+        advDoc,
+        Boolean(pricingData)
       );
     }
 
@@ -1219,6 +1355,14 @@
     const showHowTo = !site.heroSimulation || site.heroSimulation.showHowTo !== false;
     const cmdEntries = [];
 
+    if (labController.openPricingModal) {
+      cmdEntries.push({
+        title: 'Packages and prices · From €1,900',
+        kind: 'Services',
+        keywords: 'packages prices pricing mcp plugin chatgpt claude consulting cost hire contact',
+        run: () => labController.openPricingModal()
+      });
+    }
     if (showHowTo) {
       cmdEntries.push({
         title: 'Teach Me: How the Hero Simulations Work',

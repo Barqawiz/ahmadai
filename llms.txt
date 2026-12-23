@@ -1,16 +1,20 @@
 # Ahmad Albarqawi · Master of Data Science (UIUC) · Applied AI Architect & Co-Founder
 
-> Dublin-based Applied AI Architect holding a Master of Data Science from the University of Illinois Urbana-Champaign (UIUC), Co-Founder & CTO at MedWrite.ai (live across 12 Irish hospital sites), creator of IntelliNode.ai (153K+ downloads across PyPI and npm), published IEEE researcher, and builder of official ChatGPT & Claude MCP plugins.
+> Dublin-based Applied AI Architect holding a Master of Data Science from the University of Illinois Urbana-Champaign (UIUC), Co-Founder & CTO at MedWrite.ai (live across 12 Irish hospital sites), creator of IntelliNode.ai (153K+ downloads across PyPI and npm), published IEEE researcher, and builder of compatible ChatGPT & Claude MCP servers and plugins.
 
-## Advisory & Services: AI-First Websites, Agent Optimization & MCP Plugins
-- Helps companies transition from legacy Search Engine Optimization (SEO) to Agent Optimization (AEO/GEO) and Model Context Protocol (MCP) integration.
-- Designs structured `llms.txt`, entity schemas, and machine-readable architectures that guide how ChatGPT, Claude, Gemini, and Perplexity present and recommend a brand.
-- Builds and publishes official plugins and MCP servers to the OpenAI ChatGPT Store and Anthropic Claude Directory.
+## Advisory & Services: AI-First Products, Agent Optimization & MCP Plugins
+- Makes products work with ChatGPT and Claude through a compatible plugin and Model Context Protocol (MCP) server.
+- Designs structured `llms.txt`, entity schemas, and machine-readable architectures that guide how ChatGPT, Claude, Gemini, and Perplexity understand and answer questions about a product.
+- Packages and prices:
+  - **Plugin ready (from €1,900):** For 1 app that already has an MCP server (up to 6 tools). Review against current ChatGPT and Claude requirements, clear tool names, schemas, and descriptions, testing with real customer questions, and submission files prepared plus one round of changes if reviewers ask.
+  - **MCP server and plugin (from €3,900):** For 1 app starting from zero on an existing REST API. Secure, read-only MCP server (up to 6 tools), plugin setup compatible with ChatGPT and Claude, testing with real customer questions, handover documentation, and help with submission.
+  - **Care plan (€490 a month):** For 1 plugin that is already running. Monitoring and up to 3 hours of fixes a month, updates when platform requirements change, and a monthly check of how AI assistants answer questions about your product.
+- Note: OpenAI and Anthropic decide what appears in their directories, so a directory listing cannot be promised. The price covers the work, not approval.
 - Contact: mailto:iamspacecome@gmail.com
 
 ## Live Published Plugins & Open-Source Frameworks
-- [OpenAI ChatGPT Plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ad7e0f688688191bce1978920733289): Official published ChatGPT plugin/app.
-- [Anthropic Claude Directory Plugin](https://claude.ai/plugins/id/plugin_0181jZaHRs2mKW4Tt8SoCDCs?via=directory): Official verified plugin in Claude's directory.
+- [Kickwise ChatGPT Plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ad7e0f688688191bce1978920733289): Live published Kickwise plugin in the OpenAI ChatGPT Store.
+- [Kickwise Claude Plugin](https://claude.ai/plugins/id/plugin_0181jZaHRs2mKW4Tt8SoCDCs?via=directory): Live published Kickwise plugin in Anthropic's Claude Directory.
 - [IntelliNode & Intelli](https://www.intellinode.ai/): Open-source multi-model AI agent, DAG, and MCP framework (136.3K+ PyPI installs, 20K+ npm installs).
 
 ## Leadership & Research

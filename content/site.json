@@ -43,7 +43,8 @@
   ],
   "sections": {
     "advisory": {
-      "file": "./content/agent-advisory.md"
+      "file": "./content/agent-advisory.md",
+      "pricingFile": "./content/pricing.json"
     },
     "experience": {
       "title": "Experience",
