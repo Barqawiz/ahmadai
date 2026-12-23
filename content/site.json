@@ -28,7 +28,7 @@
     { "id": "newsletter", "label": "Newsletter" }
   ],
   "quickLinks": [
-    { "label": "intelli", "icon": "./assets/logos/python-mark.svg", "badge": "136.3K+", "url": "https://clickpy.clickhouse.com/dashboard/intelli" },
+    { "label": "intelli", "icon": "./assets/logos/python-mark.svg", "badge": "136.3K+", "url": "https://pepy.tech/projects/intelli" },
     { "label": "intellinode", "icon": "./assets/logos/npm-mark.svg", "badge": "20K+", "badgeId": "npm-live", "url": "https://www.npmjs.com/package/intellinode" },
     { "label": "GitHub", "icon": "./assets/logos/github-mark.svg", "badge": "850+ ★", "url": "https://github.com/Barqawiz" },
     { "label": "Hugging Face", "url": "https://huggingface.co/barqawiz/trusty-gemma-4-e2b-home-assistant" },
