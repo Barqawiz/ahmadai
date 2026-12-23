@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const CACHE_VER = '20261223c';
+  const CACHE_VER = '20261223d';
   const STORAGE_SURFACE_KEY = 'ahmadai_surface';
   const STORAGE_SIM_MODE_KEY = 'ahmadai_sim_mode';
 
@@ -198,11 +198,9 @@
             <button type="button" class="btn-primary-cta" id="btn-open-pricing" data-track="Open Packages and Prices">
               ${meta.pricingCtaLabel || 'Packages & Prices · From €1,900'}
             </button>
-            <a class="btn-secondary-cta" href="${meta.ctaUrl || '#'}">${meta.ctaLabel || 'Contact Me →'}</a>
-            <a class="btn-llms" href="./llms.txt" target="_blank" rel="noopener">llms.txt ↗</a>`
+            <a class="btn-secondary-cta" href="${meta.ctaUrl || '#'}">${meta.ctaLabel || 'Contact Me →'}</a>`
       : `
-            <a class="btn-primary-cta" href="${meta.ctaUrl || '#'}">${meta.ctaLabel || 'Contact Me →'}</a>
-            <a class="btn-llms" href="./llms.txt" target="_blank" rel="noopener">llms.txt ↗</a>`;
+            <a class="btn-primary-cta" href="${meta.ctaUrl || '#'}">${meta.ctaLabel || 'Contact Me →'}</a>`;
 
     containerEl.innerHTML = `
       <div class="advisory-shell spotlight-card reveal-el">
@@ -1241,7 +1239,7 @@
     }
 
     // Quick Links
-    document.getElementById('quick-links').innerHTML = (site.quickLinks || []).map((q, idx) => {
+    document.getElementById('quick-links').innerHTML = (site.quickLinks || []).filter(q => !q.hidden).map((q, idx) => {
       const delay = (0.36 + idx * 0.04).toFixed(2);
       const iconHtml = q.icon ? `<img class="chip-icon" width="15" height="15" src="${q.icon}?v=${CACHE_VER}" alt="" aria-hidden="true" />` : '';
       const codeHtml = q.badge
